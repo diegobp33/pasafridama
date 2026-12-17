@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PasaFridama · Edición Especial Navidad</title>
+  <style>
+    /* =========================================================================
+       1. VARIABLES CORPORATIVAS FRIDAMA ("BLANCA NAVIDAD CORPORATIVA")
+       ========================================================================= */
+    :root {
+      --white: #ffffff;
+      --ice-bg: #f4faff;
+      --ice-soft: #e6f3ff;
+      --ice-border: #c5e2fa;
+      --fridama-indigo: #26328a;
+      --fridama-blue: #0072bc;
+      --fridama-cyan: #00aeef;
+      --navy-text: #141c52;
+      --slate-muted: #4b5d82;
+
+      /* Estados del rosco */
+      --state-correct: #16a34a;
+      --state-correct-dark: #15803d;
+      --state-wrong: #dc2626;
+      --state-wrong-dark: #b91c1c;
+      --state-skip: #d97706;
+      --state-skip-light: #fef3c7;
+
+      --shadow-card: 0 10px 28px rgba(38, 50, 138, 0.10);
+      --shadow-btn: 0 6px 16px rgba(0, 114, 188, 0.25);
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      background: linear-gradient(180deg, var(--white) 0%, var(--ice-bg) 45%, var(--ice-soft) 100%);
+      color: var(--navy-text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* =========================================================================
+       2. AMBIENTE NAVIDEÑO SUTIL (GUIRNALDA LED + COPOS CSS + CONFETI CANVAS)
+       ========================================================================= */
+    .led-strip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 40;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(38, 50, 138, 0.08) 0%, transparent 100%);
+    }
+
+    .led-bulb {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      animation: ledTwinkle 2.4s infinite ease-in-out alternate;
+    }
+    .led-bulb:nth-child(4n+1) { background: #fff8dc; box-shadow: 0 0 8px #fde68a, 0 0 2px #f59e0b; animation-delay: 0s; }
+    .led-bulb:nth-child(4n+2) { background: var(--fridama-cyan); box-shadow: 0 0 8px var(--fridama-cyan); animation-delay: 0.6s; }
+    .led-bulb:nth-child(4n+3) { background: var(--fridama-blue); box-shadow: 0 0 8px var(--fridama-blue); animation-delay: 1.2s; }
+    .led-bulb:nth-child(4n+4) { background: var(--fridama-indigo); box-shadow: 0 0 8px var(--fridama-indigo); animation-delay: 1.8s; }
+
+    @keyframes ledTwinkle {
+      0% { opacity: 0.45; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Copos de nieve ligeros con CSS puro */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(0, 174, 239, 0.25);
+      box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+      animation: snowFall linear infinite;
+    }
+
+    @keyframes snowFall {
+      0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.7; }
+      100% { transform: translateY(105vh) translateX(22px); opacity: 0; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    /* =========================================================================
+       3. CONTENEDOR PRINCIPAL Y VISTAS
+       ========================================================================= */
+    .app-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 18px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--ice-border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* =========================================================================
+       4. PANTALLA DE INICIO Y LOGOTIPO PROTAGONISTA PASAFRIDAMA
+       ========================================================================= */
+    .start-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      padding: 24px 16px 22px;
+    }
+
+    .brand-lockup-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-lockup {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-lockup-svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .brand-lockup-custom {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pasa-custom-word {
+      position: relative;
+      display: inline-block;
+      font-size: clamp(2.2rem, 11vw, 3.2rem);
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -1.5px;
+      color: var(--fridama-indigo);
+      line-height: 1;
+    }
+
+    .fridama-custom-img {
+      max-height: 68px;
+      max-width: 90%;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-subtitle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--fridama-indigo);
+      background: var(--ice-soft);
+      border: 1px solid var(--ice-border);
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .start-desc {
+      font-size: 0.92rem;
+      color: var(--slate-muted);
+      line-height: 1.45;
+      max-width: 380px;
+    }
+
+    .input-group {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--fridama-indigo);
+      padding-left: 4px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy-text);
+      background: var(--ice-bg);
+      border: 2px solid var(--ice-border);
+      border-radius: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .text-input:focus {
+      border-color: var(--fridama-cyan);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(0, 174, 239, 0.16);
+    }
+
+    .input-error {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--state-wrong);
+      padding-left: 4px;
+      min-height: 18px;
+    }
+
+    /* Botones generales */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+      padding: 14px 18px;
+      font-size: 1rem;
+      line-height: 1.1;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--fridama-indigo) 0%, var(--fridama-blue) 55%, var(--fridama-cyan) 100%);
+      color: var(--white);
+      box-shadow: var(--shadow-btn);
+      font-size: 1.08rem;
+      padding: 16px 20px;
+    }
+
+    .btn-secondary {
+      background: var(--ice-soft);
+      color: var(--fridama-indigo);
+      border: 1.5px solid var(--ice-border);
+      font-size: 0.9rem;
+      padding: 12px 14px;
+    }
+
+    .btn-row-2 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Podio Top 3 en Inicio */
+    .podium-box {
+      width: 100%;
+      background: var(--ice-bg);
+      border: 1.5px solid var(--ice-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    .podium-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--fridama-blue);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .podium-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .podium-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--white);
+      border: 1px solid var(--ice-border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.86rem;
+    }
+
+    .podium-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--navy-text);
+      min-width: 0;
+    }
+
+    .podium-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .podium-stats {
+      font-weight: 800;
+      color: var(--fridama-blue);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       5. PANTALLA DE JUEGO (BARRA SUPERIOR + ROSCO + TARJETA + CONTROLES)
+       ========================================================================= */
+    .top-bar {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--ice-border);
+      border-radius: 18px;
+      padding: 9px 12px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .top-brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .hud-logo-mini {
+      height: 22px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hud-logo-mini svg {
+      height: 22px;
+      width: auto;
+      display: block;
+    }
+
+    .hud-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--slate-muted);
+    }
+
+    .hud-player {
+      max-width: 115px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--fridama-indigo);
+    }
+
+    .hud-stats-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .stat-pill.timer { background: var(--ice-soft); color: var(--fridama-indigo); }
+    .stat-pill.hits { background: #dcfce7; color: var(--state-correct-dark); }
+    .stat-pill.misses { background: #fee2e2; color: var(--state-wrong-dark); }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon-mini {
+      border: 1.5px solid var(--ice-border);
+      background: var(--white);
+      color: var(--fridama-indigo);
+      border-radius: 11px;
+      padding: 7px 9px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-icon-mini.danger {
+      color: var(--state-wrong);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    /* ROSCO CIRCULAR DE 27 LETRAS */
+    .rosco-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .rosco-stage {
+      position: relative;
+      width: min(88vw, 332px);
+      height: min(88vw, 332px);
+      margin: 0 auto;
+    }
+
+    .rosco-letter {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      margin-left: -15px;
+      margin-top: -15px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--white);
+      background: linear-gradient(145deg, var(--fridama-blue), var(--fridama-indigo));
+      border: 2px solid var(--white);
+      box-shadow: 0 3px 8px rgba(38, 50, 138, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .rosco-letter.active {
+      background: linear-gradient(145deg, var(--fridama-cyan), var(--fridama-blue));
+      transform: scale(1.28);
+      z-index: 6;
+      box-shadow: 0 0 0 4px rgba(0, 174, 239, 0.32), 0 4px 12px rgba(0, 114, 188, 0.4);
+      animation: letterPulse 1.3s infinite ease-in-out;
+    }
+
+    @keyframes letterPulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(0, 174, 239, 0.35), 0 4px 12px rgba(0, 114, 188, 0.4); }
+      50% { box-shadow: 0 0 0 7px rgba(0, 174, 239, 0.16), 0 4px 14px rgba(0, 114, 188, 0.5); }
+    }
+
+    .rosco-letter.correct {
+      background: linear-gradient(145deg, #22c55e, var(--state-correct));
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.35);
+    }
+
+    .rosco-letter.wrong {
+      background: linear-gradient(145deg, #ef4444, var(--state-wrong));
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
+    }
+
+    .rosco-letter.skipped {
+      background: linear-gradient(145deg, #f59e0b, var(--state-skip));
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35);
+    }
+
+    /* Centro del rosco */
+    .rosco-center {
+      position: absolute;
+      inset: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, var(--white) 0%, var(--ice-bg) 100%);
+      border: 2px solid var(--ice-border);
+      box-shadow: inset 0 2px 10px rgba(38, 50, 138, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      gap: 6px;
+    }
+
+    .center-rule {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--fridama-blue);
+      background: var(--ice-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--ice-border);
+    }
+
+    .center-letter {
+      font-size: 3.6rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--fridama-indigo);
+      text-shadow: 0 4px 12px rgba(0, 114, 188, 0.16);
+    }
+
+    .center-round {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--slate-muted);
+    }
+
+    /* Tarjeta de definición */
+    .clue-card {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clue-text {
+      font-size: 1.04rem;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--navy-text);
+      text-align: center;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .answer-peek {
+      display: none;
+      text-align: center;
+      background: var(--ice-soft);
+      border: 1.5px dashed var(--fridama-blue);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--fridama-indigo);
+    }
+
+    .answer-peek.visible {
+      display: block;
+    }
+
+    /* Estado de voz / micrófono */
+    .voice-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--slate-muted);
+      background: var(--ice-bg);
+      border: 1px solid var(--ice-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      min-height: 36px;
+      text-align: center;
+    }
+
+    .voice-status.listening {
+      background: #e0f2fe;
+      border-color: var(--fridama-cyan);
+      color: var(--fridama-indigo);
+    }
+
+    .voice-status.feedback-ok {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: var(--state-correct-dark);
+    }
+
+    .voice-status.feedback-err {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: var(--state-wrong-dark);
+    }
+
+    .voice-status.feedback-skip {
+      background: var(--state-skip-light);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .mic-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--state-wrong);
+      display: none;
+      animation: micBlink 0.9s infinite;
+    }
+
+    .voice-status.listening .mic-dot {
+      display: inline-block;
+    }
+
+    @keyframes micBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    /* Controles de acción */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-mic {
+      width: 100%;
+      background: linear-gradient(135deg, var(--fridama-blue), var(--fridama-cyan));
+      color: var(--white);
+      box-shadow: var(--shadow-btn);
+      padding: 15px 18px;
+      font-size: 1.02rem;
+    }
+
+    .btn-mic.listening {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);
+    }
+
+    .manual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-hit {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: var(--white);
+      padding: 13px 8px;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.26);
+    }
+
+    .btn-skip {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: var(--white);
+      padding: 13px 8px;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.26);
+    }
+
+    .btn-miss {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      color: var(--white);
+      padding: 13px 8px;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.26);
+    }
+
+    .aux-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7px;
+    }
+
+    .btn-aux {
+      background: var(--white);
+      border: 1.5px solid var(--ice-border);
+      color: var(--slate-muted);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-aux.active-toggle {
+      background: var(--ice-soft);
+      color: var(--fridama-indigo);
+      border-color: var(--fridama-blue);
+    }
+
+    /* =========================================================================
+       6. PANTALLA FINAL (RESUMEN + REVISIÓN DE LAS 27 PALABRAS)
+       ========================================================================= */
+    .end-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .end-badge {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--fridama-indigo);
+      background: var(--ice-soft);
+      border: 1.5px solid var(--ice-border);
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .end-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--fridama-indigo);
+    }
+
+    .end-stats-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .end-stat-box {
+      background: var(--ice-bg);
+      border: 1.5px solid var(--ice-border);
+      border-radius: 14px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .end-stat-val {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--fridama-indigo);
+    }
+
+    .end-stat-val.green { color: var(--state-correct); }
+    .end-stat-val.red { color: var(--state-wrong); }
+
+    .end-stat-lbl {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--slate-muted);
+      text-transform: uppercase;
+    }
+
+    .review-details {
+      width: 100%;
+      text-align: left;
+      background: var(--ice-bg);
+      border: 1.5px solid var(--ice-border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .review-details summary {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--fridama-indigo);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .review-list {
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 0 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .review-item {
+      background: var(--white);
+      border: 1px solid var(--ice-border);
+      border-left: 5px solid var(--fridama-blue);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+    }
+
+    .review-item.correct { border-left-color: var(--state-correct); }
+    .review-item.wrong { border-left-color: var(--state-wrong); }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      color: var(--navy-text);
+      margin-bottom: 3px;
+    }
+
+    .review-def {
+      color: var(--slate-muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    /* =========================================================================
+       7. MODALES (AJUSTES, CLASIFICACIÓN Y CONFIRMACIÓN)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 82, 0.56);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--white);
+      border: 1.5px solid var(--ice-border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 18px 44px rgba(20, 28, 82, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--ice-soft);
+      padding-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--fridama-indigo);
+    }
+
+    .btn-close-modal {
+      border: none;
+      background: var(--ice-soft);
+      color: var(--fridama-indigo);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--ice-bg);
+      border: 1px solid var(--ice-border);
+      border-radius: 13px;
+    }
+
+    .setting-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .setting-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy-text);
+    }
+
+    .setting-sub {
+      font-size: 0.75rem;
+      color: var(--slate-muted);
+    }
+
+    /* Switch CSS */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: var(--white);
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--fridama-blue);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .select-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--ice-border);
+      background: var(--white);
+      color: var(--navy-text);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .diag-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--ice-border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: var(--slate-muted);
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .diag-box strong {
+      color: var(--fridama-indigo);
+    }
+
+    /* Ranking */
+    .ranking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .ranking-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--ice-bg);
+      border: 1px solid var(--ice-border);
+      border-radius: 13px;
+    }
+
+    .ranking-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .ranking-pos {
+      font-size: 1rem;
+      font-weight: 900;
+      width: 28px;
+      text-align: center;
+      color: var(--fridama-indigo);
+      flex-shrink: 0;
+    }
+
+    .ranking-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .ranking-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy-text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ranking-date {
+      font-size: 0.72rem;
+      color: var(--slate-muted);
+    }
+
+    .ranking-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .ranking-score {
+      text-align: right;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--fridama-blue);
+    }
+
+    .btn-del-row {
+      border: none;
+      background: #fee2e2;
+      color: var(--state-wrong);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--slate-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Toast discreto */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--fridama-indigo);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(20, 28, 82, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Guirnalda LED superior corporativa -->
+  <div class="led-strip" id="led-strip" aria-hidden="true"></div>
+
+  <!-- Nieve ligera CSS -->
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+
+  <!-- Confeti corporativo al terminar -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-container">
+    <!-- =====================================================================
+         PANTALLA 1: INICIO
+         ===================================================================== -->
+    <section id="screen-start" class="screen active">
+      <div class="card start-card">
+        <div class="brand-lockup-wrap">
+          <div id="brand-lockup" class="brand-lockup" aria-label="PASAFRIDAMA"></div>
+          <span class="brand-subtitle">❄️ Edición Especial Navidad ❄️</span>
+        </div>
+
+        <p class="start-desc">
+          El rosco de 27 letras de la A a la Z con preguntas de Fridama, electricidad, climatización y guiños de oficina.
+        </p>
+
+        <div class="input-group">
+          <label class="input-label" for="player-name-input">Nombre del concursante</label>
+          <input
+            id="player-name-input"
+            class="text-input"
+            type="text"
+            maxlength="28"
+            placeholder="Escribe tu nombre"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          />
+          <div id="name-error" class="input-error"></div>
+        </div>
+
+        <button id="btn-start-game" class="btn btn-primary" type="button">
+          ▶ Empezar Rosco
+        </button>
+
+        <div class="btn-row-2">
+          <button id="btn-start-ranking" class="btn btn-secondary" type="button">
+            🏆 Clasificación
+          </button>
+          <button id="btn-start-settings" class="btn btn-secondary" type="button">
+            ⚙️ Voz y Audio
+          </button>
+        </div>
+
+        <div id="start-podium" class="podium-box" style="display:none;">
+          <div class="podium-title">🏆 Podio Top 3</div>
+          <div id="start-podium-list" class="podium-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PANTALLA 2: EL ROSCO (JUEGO)
+         ===================================================================== -->
+    <section id="screen-game" class="screen">
+      <header class="top-bar">
+        <div class="top-brand-col">
+          <div id="hud-logo-mini" class="hud-logo-mini" aria-label="PASAFRIDAMA"></div>
+          <div class="hud-meta">
+            <span class="hud-player" id="hud-player">Concursante</span>
+            <div class="hud-stats-row">
+              <span class="stat-pill timer" id="hud-timer">00:00</span>
+              <span class="stat-pill hits" id="hud-hits">✓ 0</span>
+              <span class="stat-pill misses" id="hud-misses">✕ 0</span>
+            </div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="btn-game-settings" class="btn-icon-mini" type="button" title="Ajustes">⚙️</button>
+          <button id="btn-game-exit" class="btn-icon-mini danger" type="button" title="Salir">✕</button>
+        </div>
+      </header>
+
+      <!-- Rosco circular -->
+      <div class="rosco-section">
+        <div class="rosco-stage" id="rosco-stage">
+          <div class="rosco-center">
+            <span class="center-rule" id="center-rule">EMPIEZA POR A</span>
+            <div class="center-letter" id="center-letter">A</div>
+            <span class="center-round" id="center-round">Vuelta 1 · 1/27</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Definición y estado de voz -->
+      <div class="card clue-card">
+        <div class="clue-text" id="clue-text">Preparando pregunta...</div>
+        <div class="answer-peek" id="answer-peek">Respuesta: —</div>
+        <div class="voice-status" id="voice-status">
+          <span class="mic-dot"></span>
+          <span id="voice-status-text">Pulsa el micrófono o usa los botones</span>
+        </div>
+      </div>
+
+      <!-- Controles principales -->
+      <div class="controls-stack">
+        <button id="btn-mic" class="btn btn-mic" type="button">
+          🎤 Responder con Voz
+        </button>
+
+        <div class="manual-grid">
+          <button id="btn-hit" class="btn btn-hit" type="button">✓ Acierto</button>
+          <button id="btn-skip" class="btn btn-skip" type="button">↻ Pasapalabra</button>
+          <button id="btn-miss" class="btn btn-miss" type="button">✕ Fallo</button>
+        </div>
+
+        <div class="aux-grid">
+          <button id="btn-repeat" class="btn-aux" type="button">🔊 Repetir</button>
+          <button id="btn-peek" class="btn-aux" type="button">👁️ Respuesta</button>
+          <button id="btn-undo" class="btn-aux" type="button">↩ Corregir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PANTALLA 3: FINAL DEL ROSCO
+         ===================================================================== -->
+    <section id="screen-end" class="screen">
+      <div class="card end-card">
+        <span class="end-badge" id="end-rank-badge">🏆 Puesto #1 en el ranking</span>
+        <h2 class="end-title" id="end-player-title">¡Rosco completado!</h2>
+
+        <div class="end-stats-grid">
+          <div class="end-stat-box">
+            <span class="end-stat-val green" id="end-hits">0</span>
+            <span class="end-stat-lbl">Aciertos</span>
+          </div>
+          <div class="end-stat-box">
+            <span class="end-stat-val red" id="end-misses">0</span>
+            <span class="end-stat-lbl">Fallos</span>
+          </div>
+          <div class="end-stat-box">
+            <span class="end-stat-val" id="end-time">00:00</span>
+            <span class="end-stat-lbl">Tiempo</span>
+          </div>
+        </div>
+
+        <details class="review-details">
+          <summary>
+            <span>📋 Revisar las 27 respuestas</span>
+            <span>▾</span>
+          </summary>
+          <div id="review-list" class="review-list"></div>
+        </details>
+
+        <div class="btn-row-2">
+          <button id="btn-play-again" class="btn btn-primary" type="button" style="font-size:0.95rem; padding:13px;">
+            ↻ Jugar otra vez
+          </button>
+          <button id="btn-end-ranking" class="btn btn-secondary" type="button">
+            🏆 Ver clasificación
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       MODAL: AJUSTES DE VOZ, AUDIO Y LOGOTIPO
+       ======================================================================= -->
+  <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="settings-title">⚙️ Ajustes de Voz y Audio</h3>
+        <button class="btn-close-modal" type="button" data-close="modal-settings">✕</button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label">Lectura automática</span>
+          <span class="setting-sub">Lee la regla y la definición al pasar de letra</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="opt-tts" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label">Reconocimiento de voz</span>
+          <span class="setting-sub">Permite responder hablando por el micrófono</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="opt-mic" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label">Modo Manos Libres</span>
+          <span class="setting-sub">Activa el micrófono 350 ms tras terminar de leer</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="opt-handsfree" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label">Efectos de sonido</span>
+          <span class="setting-sub">Tonos rápidos para acierto, fallo y pasapalabra</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="opt-sfx" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label" for="opt-voice-select">Voz de lectura (Español)</label>
+        <select id="opt-voice-select" class="select-input">
+          <option value="">Automática (es-ES)</option>
+        </select>
+        <button id="btn-test-tts" class="btn btn-secondary" type="button" style="margin-top:4px;">
+          🔊 Probar lectura ahora
+        </button>
+      </div>
+
+      <div class="diag-box" id="diag-box">
+        <div><strong>Diagnóstico de audio:</strong></div>
+        <div id="diag-tts">Lectura (SpeechSynthesis): comprobando...</div>
+        <div id="diag-stt">Micrófono (SpeechRecognition): comprobando...</div>
+        <div id="diag-voices">Voces en español detectadas: 0</div>
+        <div id="diag-last">Último estado: Listo</div>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Logotipo personalizado (opcional)</label>
+        <div class="btn-row-2">
+          <label class="btn btn-secondary" style="font-size:0.82rem; padding:10px; cursor:pointer;">
+            🖼️ Subir PNG/SVG
+            <input type="file" id="opt-logo-file" accept="image/png,image/svg+xml,image/jpeg,image/webp" style="display:none;" />
+          </label>
+          <button id="btn-reset-logo" class="btn btn-secondary" type="button" style="font-size:0.82rem; padding:10px;">
+            ↺ Restaurar oficial
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL: CLASIFICACIÓN
+       ======================================================================= -->
+  <div id="modal-ranking" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ranking-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="ranking-title">🏆 Clasificación PasaFridama</h3>
+        <button class="btn-close-modal" type="button" data-close="modal-ranking">✕</button>
+      </div>
+
+      <div id="ranking-list" class="ranking-list"></div>
+
+      <button id="btn-clear-ranking" class="btn btn-secondary" type="button" style="color:var(--state-wrong); border-color:#fecaca; background:#fef2f2;">
+        🗑️ Reiniciar clasificación
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL: CONFIRMACIÓN PERSONALIZADA (SIN window.confirm)
+       ======================================================================= -->
+  <div id="modal-confirm" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:360px; text-align:center;">
+      <h3 class="modal-title" id="confirm-title">Confirmar acción</h3>
+      <p id="confirm-msg" style="font-size:0.9rem; color:var(--slate-muted); line-height:1.45;"></p>
+      <div class="btn-row-2">
+        <button id="btn-confirm-cancel" class="btn btn-secondary" type="button">Cancelar</button>
+        <button id="btn-confirm-ok" class="btn btn-miss" type="button" style="padding:12px;">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notificaciones -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =======================================================================
+         1. DATOS EXACTOS DE LAS 27 PALABRAS Y DEFINICIONES
+         ======================================================================= */
+      const ROSCO_DATA = [
+        { letter: "A", rule: "Empieza por A", answer: "Acometida", definition: "Parte de la instalación que conecta un edificio con la red... y no sería la primera vez que nos arde alguna.", aliases: ["acometida"] },
+        { letter: "B", rule: "Empieza por B", answer: "Búfalo", definition: "Animal salvaje cuyo nombre, visto lo visto en la cena del año pasado, resulta bastante peligroso pronunciar en voz alta.", aliases: ["bufalo", "búfalo"] },
+        { letter: "C", rule: "Empieza por C", answer: "Cookies", definition: "Casi siempre cargan con la culpa cuando viene Víctor a arreglarte el ordenador.", aliases: ["cookies", "cukis", "kukis", "coquis", "cuquis", "cookie", "galletas"] },
+        { letter: "D", rule: "Empieza por D", answer: "Diferencial", definition: "Protección del cuadro eléctrico que te salva de un calambrazo.", aliases: ["diferencial", "interruptor diferencial"] },
+        { letter: "E", rule: "Empieza por E", answer: "Equipo", definition: "Uno de los 4 nuevos valores de Fridama.", aliases: ["equipo", "trabajo en equipo"] },
+        { letter: "F", rule: "Empieza por F", answer: "Froiz", definition: "Supermercado de confianza en el que tomar un café en buena compañía.", aliases: ["froiz", "frois", "froy", "froyz", "froix"] },
+        { letter: "G", rule: "Empieza por G", answer: "Grupo electrógeno", definition: "(Dos palabras) Máquina ruidosa que entra a generar corriente cuando la red eléctrica se coge el día libre.", aliases: ["grupo electrogeno", "electrogeno", "grupo electrógeno"] },
+        { letter: "H", rule: "Contiene la H", answer: "Churrasco", definition: "Festín a la brasa que ostenta el título al mejor team building hasta la fecha.", aliases: ["churrasco"] },
+        { letter: "I", rule: "Empieza por I", answer: "Inverdama", definition: "Grupo empresarial al que pertenecemos.", aliases: ["inverdama", "inberdama", "inver dama", "inber dama"] },
+        { letter: "J", rule: "Empieza por J", answer: "Julio", definition: "Unidad de energía en física y esperado mes en el que arranca el horario de verano.", aliases: ["julio", "julios"] },
+        { letter: "K", rule: "Empieza por K", answer: "Kilovatio", definition: "Mil vatios.", aliases: ["kilovatio", "kilowatio", "kilovatios", "kilowatios", "kw"] },
+        { letter: "L", rule: "Empieza por L", answer: "Lorena", definition: "Compañera nuestra que lo mismo coge una llamada que pasa lista en la oficina.", aliases: ["lorena", "lore"] },
+        { letter: "M", rule: "Empieza por M", answer: "Madrugar", definition: "Lo que conviene hacer si no quieres cruzar la puerta pasadas las nueve y acabar pagando el desayuno.", aliases: ["madrugar"] },
+        { letter: "N", rule: "Empieza por N", answer: "Navidad", definition: "Única época del año en la que llevar un jersey con un rosco en el pecho puede darte premio.", aliases: ["navidad", "navidades"] },
+        { letter: "Ñ", rule: "Contiene la Ñ", answer: "Coruña", definition: "Provincia en la que se ubican las oficinas centrales de Fridama.", aliases: ["coruna", "coruña", "a coruna", "a coruña", "la coruna", "la coruña"] },
+        { letter: "O", rule: "Empieza por O", answer: "Ohmio", definition: "Unidad de medida de la resistencia eléctrica.", aliases: ["ohmio", "ohmios", "omio", "omios", "ohm"] },
+        { letter: "P", rule: "Empieza por P", answer: "Pichón", definition: "Cría de la paloma... y apodo de ilustre compañero con mucho tacto y empatía.", aliases: ["pichon", "pichón"] },
+        { letter: "Q", rule: "Contiene la Q", answer: "Adquio", definition: "Ecosistema del grupo con Guillermo de cerebro.", aliases: ["adquio", "adkio", "atquio", "aquio", "adquis", "adquio", "adquió"] },
+        { letter: "R", rule: "Empieza por R", answer: "Reloj", definition: "Regalo que le hicieron este año a los que cumplieron 20 años en la empresa.", aliases: ["reloj", "relojes"] },
+        { letter: "S", rule: "Empieza por S", answer: "Simon", definition: "Comparte nombre con una famosa marca de mecanismos eléctricos, pero este es corredor profesional y también hace cafés.", aliases: ["simon", "simón", "saimon"] },
+        { letter: "T", rule: "Empieza por T", answer: "Tortilla", definition: "Manjar que funciona como moneda oficial en los cumpleaños y apuestas de Fridama.", aliases: ["tortilla", "tortilla de patata", "tortilla de patatas"] },
+        { letter: "U", rule: "Empieza por U", answer: "Urgencia", definition: "Lo más probable es que surja un viernes a las 15h.", aliases: ["urgencia", "urgencias"] },
+        { letter: "V", rule: "Empieza por V", answer: "Vacaciones", definition: "Lo que me voy a ganar con mi jersey PasaFridama si se hace justicia hoy.", aliases: ["vacaciones", "vacacion"] },
+        { letter: "W", rule: "Empieza por W", answer: "Whisky", definition: "Bebida espirituosa que puede ser el plan B en cuanto se termina el tequila.", aliases: ["whisky", "whiskey", "wiski", "guiski", "güiski", "guisqui", "wisqui"] },
+        { letter: "X", rule: "Contiene la X", answer: "Petrix", definition: "Nombre artístico de nuestro compañero compositor.", aliases: ["petrix", "petris", "petriks", "petricks", "petric"] },
+        { letter: "Y", rule: "Contiene la Y", answer: "Spotify", definition: "Aplicación que nos facilita el buen ambiente en la oficina.", aliases: ["spotify", "espotifai", "spotifai", "espotify", "spoti"] },
+        { letter: "Z", rule: "Empieza por Z", answer: "Zara", definition: "Principal cadena de nuestro gran cliente; si sus tiendas brillan y están a la temperatura perfecta, ya sabes quién pasó por allí.", aliases: ["zara", "sara"] }
+      ];
+
+      /* =======================================================================
+         2. ALMACENAMIENTO SEGURO (localStorage CON RESPALDO EN MEMORIA)
+         ======================================================================= */
+      const memoryStore = {};
+      function safeGet(key, fallback) {
+        try {
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return key in memoryStore ? memoryStore[key] : fallback;
+        }
+      }
+      function safeSet(key, val) {
+        memoryStore[key] = val;
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {
+          // Respaldo en memoria activo
+        }
+      }
+      function safeRemove(key) {
+        delete memoryStore[key];
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {
+          // Respaldo en memoria activo
+        }
+      }
+
+      const KEY_RANKING = "pasafridama_ranking_v2";
+      const KEY_SETTINGS = "pasafridama_settings_v2";
+      const KEY_LOGO = "pasafridama_custom_logo_v2";
+
+      /* =======================================================================
+         3. ESTADO GLOBAL DE LA APLICACIÓN
+         ======================================================================= */
+      const state = {
+        playerName: "",
+        statuses: [], // "pending" | "skipped" | "correct" | "wrong"
+        history: [],  // pila para deshacer { index, prevStatus, prevRound }
+        currentIndex: 0,
+        round: 1,
+        gameActive: false,
+        elapsedSec: 0,
+        timerId: null,
+        peekVisible: false,
+
+        // Ajustes
+        ttsEnabled: true,
+        micEnabled: true,
+        handsFree: false,
+        sfxEnabled: true,
+        selectedVoiceURI: "",
+
+        // Motor de voz
+        ttsSupported: false,
+        sttSupported: false,
+        voices: [],
+        isSpeaking: false,
+        isListening: false,
+        handsFreeTimer: null,
+        speakTimer: null,
+        currentUtterance: null, // Referencia global anti-GC
+        recognition: null,
+        audioCtx: null,
+        lastDiag: "Listo"
+      };
+
+      /* =======================================================================
+         4. REFERENCIAS AL DOM
+         ======================================================================= */
+      const $ = (id) => document.getElementById(id);
+      const dom = {
+        screenStart: $("screen-start"),
+        screenGame: $("screen-game"),
+        screenEnd: $("screen-end"),
+        brandLockup: $("brand-lockup"),
+        hudLogoMini: $("hud-logo-mini"),
+        playerNameInput: $("player-name-input"),
+        nameError: $("name-error"),
+        startPodium: $("start-podium"),
+        startPodiumList: $("start-podium-list"),
+
+        hudPlayer: $("hud-player"),
+        hudTimer: $("hud-timer"),
+        hudHits: $("hud-hits"),
+        hudMisses: $("hud-misses"),
+        roscoStage: $("rosco-stage"),
+        centerRule: $("center-rule"),
+        centerLetter: $("center-letter"),
+        centerRound: $("center-round"),
+        clueText: $("clue-text"),
+        answerPeek: $("answer-peek"),
+        voiceStatus: $("voice-status"),
+        voiceStatusText: $("voice-status-text"),
+
+        btnMic: $("btn-mic"),
+        btnHit: $("btn-hit"),
+        btnSkip: $("btn-skip"),
+        btnMiss: $("btn-miss"),
+        btnRepeat: $("btn-repeat"),
+        btnPeek: $("btn-peek"),
+        btnUndo: $("btn-undo"),
+
+        endRankBadge: $("end-rank-badge"),
+        endPlayerTitle: $("end-player-title"),
+        endHits: $("end-hits"),
+        endMisses: $("end-misses"),
+        endTime: $("end-time"),
+        reviewList: $("review-list"),
+
+        modalSettings: $("modal-settings"),
+        modalRanking: $("modal-ranking"),
+        modalConfirm: $("modal-confirm"),
+        confirmTitle: $("confirm-title"),
+        confirmMsg: $("confirm-msg"),
+        btnConfirmOk: $("btn-confirm-ok"),
+        btnConfirmCancel: $("btn-confirm-cancel"),
+
+        optTts: $("opt-tts"),
+        optMic: $("opt-mic"),
+        optHandsfree: $("opt-handsfree"),
+        optSfx: $("opt-sfx"),
+        optVoiceSelect: $("opt-voice-select"),
+        optLogoFile: $("opt-logo-file"),
+        diagTts: $("diag-tts"),
+        diagStt: $("diag-stt"),
+        diagVoices: $("diag-voices"),
+        diagLast: $("diag-last"),
+        rankingList: $("ranking-list"),
+        toast: $("toast"),
+        confettiCanvas: $("confetti-canvas")
+      };
+
+      /* =======================================================================
+         5. AMBIENTE VISUAL (GUIRNALDA + NIEVE) Y LOGOTIPO OFICIAL FRIDAMA
+         ======================================================================= */
+      function initDecorations() {
+        const ledStrip = $("led-strip");
+        for (let i = 0; i < 16; i++) {
+          const bulb = document.createElement("span");
+          bulb.className = "led-bulb";
+          ledStrip.appendChild(bulb);
+        }
+
+        const snowLayer = $("snow-layer");
+        for (let i = 0; i < 18; i++) {
+          const flake = document.createElement("span");
+          flake.className = "snowflake";
+          const size = 4 + (i % 5) * 2;
+          flake.style.width = size + "px";
+          flake.style.height = size + "px";
+          flake.style.left = ((i * 19) % 98) + "%";
+          flake.style.animationDuration = (7 + (i % 6) * 2.2) + "s";
+          flake.style.animationDelay = (-i * 1.1) + "s";
+          snowLayer.appendChild(flake);
+        }
+      }
+
+      /**
+       * Genera el logotipo SVG oficial de PASAFRIDAMA:
+       * - "PASA" en bold italic índigo con gorrito navideño azul/blanco
+       * - 3 ondas fluidas horizontales en S (cian #00AEEF, azul medio #0072BC, índigo #26328A)
+       * - "FRI" (#26328A) + "DAMA" (#00AEEF) en bold italic sin subrayado
+       */
+      function getPasaFridamaSVG(compact) {
+        if (compact) {
+          return `
+            <svg viewBox="0 0 600 84" preserveAspectRatio="xMinYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PASAFRIDAMA">
+              <text x="4" y="64" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="60" font-weight="900" font-style="italic" letter-spacing="-2.5" fill="#26328A">PASA</text>
+              <g transform="translate(174, 10)">
+                <path d="M12 19 C20 2, 36 0, 54 9 C69 17, 81 17, 94 3 C87 20, 72 26, 54 18 C37 11, 23 12, 12 19 Z" fill="#00AEEF"/>
+                <path d="M6 38 C14 21, 30 19, 48 28 C63 36, 75 36, 88 22 C81 39, 66 45, 48 37 C31 30, 17 31, 6 38 Z" fill="#0072BC"/>
+                <path d="M0 57 C8 40, 24 38, 42 47 C57 55, 69 55, 82 41 C75 58, 60 64, 42 56 C25 49, 11 50, 0 57 Z" fill="#26328A"/>
+              </g>
+              <text x="274" y="64" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="60" font-weight="900" font-style="italic" letter-spacing="-2">
+                <tspan fill="#26328A">FRI</tspan><tspan fill="#00AEEF">DAMA</tspan>
+              </text>
+            </svg>
+          `;
+        }
+
+        // Versión protagonista grande a todo lo ancho para pantalla de inicio
+        return `
+          <svg class="brand-lockup-svg" viewBox="0 0 620 116" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PASAFRIDAMA">
+            <!-- Gorrito navideño corporativo sobre la P -->
+            <g transform="translate(10, 4) rotate(-10)">
+              <path d="M4 26 C10 8, 25 1, 41 9 C33 13, 30 19, 34 25 Z" fill="#0072BC" stroke="#26328A" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="2" y="22" width="33" height="8" rx="4" fill="#FFFFFF" stroke="#C5E2FA" stroke-width="1.6"/>
+              <circle cx="42" cy="9.5" r="4.5" fill="#FFFFFF" stroke="#00AEEF" stroke-width="1.6"/>
+            </g>
+
+            <!-- PASA -->
+            <text x="12" y="94" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="66" font-weight="900" font-style="italic" letter-spacing="-2.8" fill="#26328A">PASA</text>
+
+            <!-- Tres ondas horizontales oficiales de Fridama -->
+            <g transform="translate(194, 34)">
+              <path d="M12 20 C21 2, 37 0, 56 10 C71 18, 84 18, 97 3 C90 21, 74 28, 56 19 C38 12, 24 13, 12 20 Z" fill="#00AEEF"/>
+              <path d="M6 40 C15 22, 31 20, 50 30 C65 38, 78 38, 91 23 C84 41, 68 48, 50 39 C32 32, 18 33, 6 40 Z" fill="#0072BC"/>
+              <path d="M0 60 C9 42, 25 40, 44 50 C59 58, 72 58, 85 43 C78 61, 62 68, 44 59 C26 52, 12 53, 0 60 Z" fill="#26328A"/>
+            </g>
+
+            <!-- FRIDAMA (FRI índigo + DAMA cian, bold italic, sin subrayado) -->
+            <text x="296" y="94" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="66" font-weight="900" font-style="italic" letter-spacing="-2.4">
+              <tspan fill="#26328A">FRI</tspan><tspan fill="#00AEEF">DAMA</tspan>
+            </text>
+          </svg>
+        `;
+      }
+
+      function renderBrandLogos() {
+        dom.hudLogoMini.innerHTML = getPasaFridamaSVG(true);
+        const customLogo = safeGet(KEY_LOGO, "");
+        if (customLogo) {
+          dom.brandLockup.innerHTML = `
+            <div class="brand-lockup-custom">
+              <span class="pasa-custom-word">PASA</span>
+              <img src="${customLogo}" alt="FRIDAMA" class="fridama-custom-img" />
+            </div>
+          `;
+        } else {
+          dom.brandLockup.innerHTML = getPasaFridamaSVG(false);
+        }
+      }
+
+      /* =======================================================================
+         6. UTILIDADES (TOAST, MODALES, FORMATO DE TIEMPO, NORMALIZACIÓN)
+         ======================================================================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        dom.toast.textContent = msg;
+        dom.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => dom.toast.classList.remove("show"), 2400);
+      }
+
+      function formatTime(totalSec) {
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function normalizeText(str) {
+        return String(str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9ñ\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function stripFillers(str) {
+        return normalizeText(str)
+          .replace(/^(es|son|el|la|los|las|un|una|unos|unas|respuesta|creo que es|yo digo|digo|seria)\s+/g, "")
+          .replace(/^(es|el|la|un|una)\s+/g, "")
+          .trim();
+      }
+
+      function openModal(id) {
+        $(id).classList.add("open");
+      }
+      function closeModal(id) {
+        $(id).classList.remove("open");
+      }
+
+      let confirmCallback = null;
+      function askConfirm(title, message, onConfirm) {
+        dom.confirmTitle.textContent = title;
+        dom.confirmMsg.textContent = message;
+        confirmCallback = onConfirm;
+        openModal("modal-confirm");
+      }
+
+      /* =======================================================================
+         7. EFECTOS DE SONIDO SINTETIZADOS (AudioContext CON try/catch)
+         ======================================================================= */
+      function unlockAudio() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!state.audioCtx) state.audioCtx = new AudioCtx();
+          if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+        } catch (e) {
+          // Ignorar si está bloqueado
+        }
+      }
+
+      function playSfx(type) {
+        if (!state.sfxEnabled) return;
+        try {
+          unlockAudio();
+          const ctx = state.audioCtx;
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          if (type === "hit") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.start(now);
+            osc.stop(now + 0.23);
+          } else if (type === "miss") {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(140, now + 0.2);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          } else if (type === "skip") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(392, now);
+            osc.frequency.setValueAtTime(440, now + 0.08);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.start(now);
+            osc.stop(now + 0.19);
+          }
+        } catch (e) {
+          // Silencioso en caso de restricción
+        }
+      }
+
+      /* =======================================================================
+         8. MOTOR DE VOZ BLINDADO (LECTURA + RECONOCIMIENTO)
+         ======================================================================= */
+      function updateDiagnostics(lastMsg) {
+        if (lastMsg) state.lastDiag = lastMsg;
+        const esVoices = state.voices.filter((v) => (v.lang || "").toLowerCase().startsWith("es"));
+        dom.diagTts.textContent = "Lectura (SpeechSynthesis): " + (state.ttsSupported ? "Disponible ✓" : "No disponible ✕");
+        dom.diagStt.textContent = "Micrófono (SpeechRecognition): " + (state.sttSupported ? "Disponible ✓" : "No disponible ✕");
+        dom.diagVoices.textContent = "Voces en español detectadas: " + esVoices.length + " (Total: " + state.voices.length + ")";
+        dom.diagLast.textContent = "Último estado: " + state.lastDiag;
+      }
+
+      function loadVoices() {
+        try {
+          if (!("speechSynthesis" in window) || !window.speechSynthesis) {
+            state.ttsSupported = false;
+            updateDiagnostics("SpeechSynthesis no soportado");
+            return;
+          }
+          state.ttsSupported = true;
+          const list = window.speechSynthesis.getVoices() || [];
+          state.voices = list;
+
+          // Rellenar selector priorizando español
+          const esVoices = list.filter((v) => (v.lang || "").toLowerCase().startsWith("es"));
+          const otherVoices = list.filter((v) => !(v.lang || "").toLowerCase().startsWith("es"));
+          const sorted = [...esVoices, ...otherVoices];
+
+          const prevVal = state.selectedVoiceURI || dom.optVoiceSelect.value;
+          dom.optVoiceSelect.innerHTML = '<option value="">Automática (es-ES)</option>';
+          sorted.forEach((v) => {
+            const opt = document.createElement("option");
+            opt.value = v.voiceURI;
+            opt.textContent = `${v.name} (${v.lang})`;
+            dom.optVoiceSelect.appendChild(opt);
+          });
+          if (prevVal) dom.optVoiceSelect.value = prevVal;
+
+          updateDiagnostics();
+        } catch (e) {
+          state.ttsSupported = false;
+          updateDiagnostics("Error cargando voces: " + e.message);
+        }
+      }
+
+      function pickVoice() {
+        if (!state.voices.length) return null;
+        if (state.selectedVoiceURI) {
+          const exact = state.voices.find((v) => v.voiceURI === state.selectedVoiceURI);
+          if (exact) return exact;
+        }
+        return (
+          state.voices.find((v) => (v.lang || "").toLowerCase() === "es-es") ||
+          state.voices.find((v) => (v.lang || "").toLowerCase().startsWith("es")) ||
+          state.voices[0] ||
+          null
+        );
+      }
+
+      function stopSpeech() {
+        clearTimeout(state.speakTimer);
+        clearTimeout(state.handsFreeTimer);
+        state.isSpeaking = false;
+        try {
+          if (state.ttsSupported && window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {}
+      }
+
+      function speakText(text, onEndCallback) {
+        stopSpeech();
+        if (!state.ttsSupported || !window.speechSynthesis) {
+          updateDiagnostics("Lectura omitida (no disponible)");
+          if (onEndCallback) onEndCallback();
+          return;
+        }
+
+        // Pausa de 100ms tras cancel() para evitar bug en Chrome Android / Safari iOS
+        state.speakTimer = setTimeout(() => {
+          try {
+            const utter = new SpeechSynthesisUtterance(text);
+            state.currentUtterance = utter; // Evita garbage collection prematuro
+            utter.lang = "es-ES";
+            utter.rate = 1.0;
+            utter.pitch = 1.0;
+
+            const chosen = pickVoice();
+            if (chosen) utter.voice = chosen;
+
+            utter.onstart = () => {
+              state.isSpeaking = true;
+              updateDiagnostics("Leyendo en voz alta...");
+            };
+            utter.onend = () => {
+              state.isSpeaking = false;
+              updateDiagnostics("Lectura completada");
+              if (onEndCallback) onEndCallback();
+            };
+            utter.onerror = (ev) => {
+              state.isSpeaking = false;
+              updateDiagnostics("Error lectura: " + (ev.error || "desconocido"));
+              if (onEndCallback) onEndCallback();
+            };
+
+            window.speechSynthesis.speak(utter);
+          } catch (e) {
+            state.isSpeaking = false;
+            updateDiagnostics("Excepción lectura: " + e.message);
+            if (onEndCallback) onEndCallback();
+          }
+        }, 100);
+      }
+
+      function initSpeechRecognition() {
+        try {
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) {
+            state.sttSupported = false;
+            updateDiagnostics();
+            return;
+          }
+          state.sttSupported = true;
+          const rec = new SR();
+          rec.lang = "es-ES";
+          rec.continuous = false;
+          rec.interimResults = false;
+          rec.maxAlternatives = 3;
+
+          rec.onstart = () => {
+            state.isListening = true;
+            dom.btnMic.classList.add("listening");
+            dom.btnMic.textContent = "⏹ Escuchando... (Pulsa para parar)";
+            setVoiceStatus("listening", "Escuchando tu respuesta...");
+            updateDiagnostics("Micrófono activo");
+          };
+
+          rec.onresult = (event) => {
+            stopListening();
+            const alternatives = [];
+            try {
+              const res = event.results[0];
+              for (let i = 0; i < res.length; i++) {
+                alternatives.push(res[i].transcript);
+              }
+            } catch (e) {}
+            const heard = alternatives[0] || "";
+            updateDiagnostics('Reconocido: "' + heard + '"');
+            evaluateVoiceAlternatives(alternatives);
+          };
+
+          rec.onerror = (event) => {
+            stopListening();
+            const err = event.error || "error";
+            updateDiagnostics("Error micro: " + err);
+            if (err === "not-allowed" || err === "service-not-allowed") {
+              setVoiceStatus("feedback-err", "Permiso de micrófono denegado. Usa los botones manuales.");
+            } else if (err === "no-speech") {
+              setVoiceStatus("", "No se escuchó nada. Pulsa el micrófono o usa los botones.");
+            } else {
+              setVoiceStatus("", "Micrófono detenido (" + err + ").");
+            }
+          };
+
+          rec.onend = () => {
+            if (state.isListening) {
+              state.isListening = false;
+              dom.btnMic.classList.remove("listening");
+              dom.btnMic.textContent = "🎤 Responder con Voz";
+            }
+          };
+
+          state.recognition = rec;
+          updateDiagnostics();
+        } catch (e) {
+          state.sttSupported = false;
+          updateDiagnostics("Error init micro: " + e.message);
+        }
+      }
+
+      function startListening() {
+        if (!state.gameActive || !state.micEnabled || !state.sttSupported || !state.recognition) {
+          showToast("Micrófono no disponible; usa los botones manuales");
+          return;
+        }
+        stopSpeech();
+        if (state.isListening) {
+          stopListening();
+          return;
+        }
+        try {
+          state.recognition.start();
+        } catch (e) {
+          updateDiagnostics("No se pudo iniciar micro: " + e.message);
+        }
+      }
+
+      function stopListening() {
+        state.isListening = false;
+        dom.btnMic.classList.remove("listening");
+        dom.btnMic.textContent = "🎤 Responder con Voz";
+        try {
+          if (state.recognition) state.recognition.abort();
+        } catch (e) {}
+      }
+
+      function setVoiceStatus(cls, text) {
+        dom.voiceStatus.className = "voice-status" + (cls ? " " + cls : "");
+        dom.voiceStatusText.textContent = text;
+      }
+
+      function evaluateVoiceAlternatives(alternatives) {
+        if (!state.gameActive) return;
+        const item = ROSCO_DATA[state.currentIndex];
+        const validTargets = [item.answer, ...(item.aliases || [])].map(normalizeText);
+
+        for (const raw of alternatives) {
+          const clean = stripFillers(raw);
+          const fullNorm = normalizeText(raw);
+
+          if (fullNorm.includes("pasapalabra") || clean === "paso" || fullNorm === "pasar") {
+            setVoiceStatus("feedback-skip", `Dijiste "${raw}" → Pasapalabra`);
+            markCurrent("skipped");
+            return;
+          }
+
+          for (const target of validTargets) {
+            if (clean === target || fullNorm === target || fullNorm.includes(target)) {
+              setVoiceStatus("feedback-ok", `✓ "${raw}" — ¡Correcto!`);
+              markCurrent("correct");
+              return;
+            }
+          }
+        }
+
+        const primary = alternatives[0] || "(sin texto)";
+        setVoiceStatus("feedback-err", `✕ "${primary}" — Era ${item.answer}`);
+        markCurrent("wrong");
+      }
+
+      /* =======================================================================
+         9. ROSCO CIRCULAR Y LÓGICA DE PARTIDA
+         ======================================================================= */
+      function buildRoscoDOM() {
+        // Eliminar nodos de letras previos conservando .rosco-center
+        const oldNodes = dom.roscoStage.querySelectorAll(".rosco-letter");
+        oldNodes.forEach((n) => n.remove());
+
+        const total = ROSCO_DATA.length;
+        const radiusPct = 44.5; // % desde el centro
+
+        ROSCO_DATA.forEach((item, idx) => {
+          const angle = (idx / total) * 2 * Math.PI - Math.PI / 2;
+          const x = 50 + radiusPct * Math.cos(angle);
+          const y = 50 + radiusPct * Math.sin(angle);
+
+          const node = document.createElement("div");
+          node.className = "rosco-letter";
+          node.id = "rosco-node-" + idx;
+          node.textContent = item.letter;
+          node.style.left = x.toFixed(2) + "%";
+          node.style.top = y.toFixed(2) + "%";
+          dom.roscoStage.appendChild(node);
+        });
+      }
+
+      function updateRoscoVisuals() {
+        let hits = 0;
+        let misses = 0;
+        state.statuses.forEach((st, idx) => {
+          const node = $("rosco-node-" + idx);
+          if (!node) return;
+          node.className = "rosco-letter";
+          if (st === "correct") {
+            node.classList.add("correct");
+            hits++;
+          } else if (st === "wrong") {
+            node.classList.add("wrong");
+            misses++;
+          } else if (st === "skipped") {
+            node.classList.add("skipped");
+          }
+          if (state.gameActive && idx === state.currentIndex) {
+            node.classList.add("active");
+          }
+        });
+
+        dom.hudHits.textContent = "✓ " + hits;
+        dom.hudMisses.textContent = "✕ " + misses;
+        dom.btnUndo.disabled = state.history.length === 0;
+      }
+
+      function showCurrentQuestion(shouldSpeak) {
+        const item = ROSCO_DATA[state.currentIndex];
+        dom.centerRule.textContent = item.rule.toUpperCase();
+        dom.centerLetter.textContent = item.letter;
+        dom.centerRound.textContent = `Vuelta ${state.round} · ${state.currentIndex + 1}/27`;
+        dom.clueText.textContent = item.definition;
+        dom.answerPeek.textContent = "Respuesta: " + item.answer;
+        dom.answerPeek.classList.toggle("visible", state.peekVisible);
+
+        updateRoscoVisuals();
+
+        if (shouldSpeak && state.ttsEnabled) {
+          const textToRead = `${item.rule}. ${item.definition}`;
+          speakText(textToRead, () => {
+            if (state.gameActive && state.handsFree && state.micEnabled && state.sttSupported) {
+              state.handsFreeTimer = setTimeout(() => {
+                if (state.gameActive && !state.isSpeaking && !state.isListening) {
+                  startListening();
+                }
+              }, 350);
+            }
+          });
+        } else if (shouldSpeak && !state.ttsEnabled && state.handsFree && state.micEnabled && state.sttSupported) {
+          state.handsFreeTimer = setTimeout(() => {
+            if (state.gameActive && !state.isListening) startListening();
+          }, 350);
+        }
+      }
+
+      function findNextUnresolved(fromIdx) {
+        const total = ROSCO_DATA.length;
+        for (let step = 1; step <= total; step++) {
+          const candidate = (fromIdx + step) % total;
+          if (state.statuses[candidate] === "pending" || state.statuses[candidate] === "skipped") {
+            const wrapped = candidate <= fromIdx;
+            return { index: candidate, wrapped };
+          }
+        }
+        return null;
+      }
+
+      function markCurrent(result) {
+        if (!state.gameActive) return;
+        stopSpeech();
+        stopListening();
+
+        state.history.push({
+          index: state.currentIndex,
+          prevStatus: state.statuses[state.currentIndex],
+          prevRound: state.round
+        });
+
+        state.statuses[state.currentIndex] = result;
+        if (result === "correct") playSfx("hit");
+        else if (result === "wrong") playSfx("miss");
+        else playSfx("skip");
+
+        const next = findNextUnresolved(state.currentIndex);
+        if (!next) {
+          finishGame();
+          return;
+        }
+
+        if (next.wrapped) state.round++;
+        state.currentIndex = next.index;
+        showCurrentQuestion(true);
+      }
+
+      function undoLastMove() {
+        if (!state.gameActive || state.history.length === 0) return;
+        stopSpeech();
+        stopListening();
+        const last = state.history.pop();
+        state.statuses[last.index] = last.prevStatus;
+        state.currentIndex = last.index;
+        state.round = last.prevRound;
+        setVoiceStatus("", "Movimiento anterior deshecho.");
+        showCurrentQuestion(false);
+      }
+
+      function switchScreen(screenId) {
+        dom.screenStart.classList.remove("active");
+        dom.screenGame.classList.remove("active");
+        dom.screenEnd.classList.remove("active");
+        $(screenId).classList.add("active");
+      }
+
+      function startGame() {
+        const name = dom.playerNameInput.value.trim();
+        if (!name) {
+          dom.nameError.textContent = "Escribe tu nombre antes de empezar el rosco.";
+          dom.playerNameInput.focus();
+          return;
+        }
+        dom.nameError.textContent = "";
+
+        unlockAudio();
+        // Desbloqueo silencioso de speechSynthesis en iOS/Android
+        try {
+          if (state.ttsSupported && window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {}
+
+        state.playerName = name;
+        state.statuses = ROSCO_DATA.map(() => "pending");
+        state.history = [];
+        state.currentIndex = 0;
+        state.round = 1;
+        state.elapsedSec = 0;
+        state.gameActive = true;
+        state.peekVisible = false;
+        dom.btnPeek.classList.remove("active-toggle");
+
+        dom.hudPlayer.textContent = state.playerName;
+        dom.hudTimer.textContent = "00:00";
+        setVoiceStatus("", "Pulsa el micrófono o usa los botones");
+
+        clearInterval(state.timerId);
+        state.timerId = setInterval(() => {
+          if (!state.gameActive) return;
+          state.elapsedSec++;
+          dom.hudTimer.textContent = formatTime(state.elapsedSec);
+        }, 1000);
+
+        switchScreen("screen-game");
+        showCurrentQuestion(true);
+      }
+
+      function finishGame() {
+        state.gameActive = false;
+        clearInterval(state.timerId);
+        stopSpeech();
+        stopListening();
+        updateRoscoVisuals();
+
+        const hits = state.statuses.filter((s) => s === "correct").length;
+        const misses = state.statuses.filter((s) => s === "wrong").length;
+        const record = {
+          id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          name: state.playerName,
+          hits,
+          misses,
+          timeSec: state.elapsedSec,
+          date: new Date().toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+        };
+
+        const rankPos = saveRankingRecord(record);
+        dom.endRankBadge.textContent = `🏆 Puesto #${rankPos} en la clasificación`;
+        dom.endPlayerTitle.textContent = `¡Buen trabajo, ${state.playerName}!`;
+        dom.endHits.textContent = hits;
+        dom.endMisses.textContent = misses;
+        dom.endTime.textContent = formatTime(state.elapsedSec);
+
+        // Construir revisión de las 27 respuestas
+        dom.reviewList.innerHTML = "";
+        ROSCO_DATA.forEach((item, idx) => {
+          const st = state.statuses[idx];
+          const div = document.createElement("div");
+          div.className = "review-item " + (st === "correct" ? "correct" : "wrong");
+          div.innerHTML = `
+            <div class="review-head">
+              <span>${item.letter} · ${item.answer}</span>
+              <span>${st === "correct" ? "✓ Acierto" : "✕ Fallo"}</span>
+            </div>
+            <div class="review-def">${item.definition}</div>
+          `;
+          dom.reviewList.appendChild(div);
+        });
+
+        switchScreen("screen-end");
+        launchConfetti();
+        renderStartPodium();
+      }
+
+      /* =======================================================================
+         10. CLASIFICACIÓN PERSISTENTE
+         ======================================================================= */
+      function getRanking() {
+        try {
+          const raw = safeGet(KEY_RANKING, "[]");
+          const arr = JSON.parse(raw);
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function sortRanking(arr) {
+        return [...arr].sort((a, b) => {
+          if (b.hits !== a.hits) return b.hits - a.hits;
+          return a.timeSec - b.timeSec;
+        });
+      }
+
+      function saveRankingRecord(record) {
+        const list = getRanking();
+        list.push(record);
+        const sorted = sortRanking(list);
+        safeSet(KEY_RANKING, JSON.stringify(sorted));
+        return sorted.findIndex((r) => r.id === record.id) + 1;
+      }
+
+      function renderStartPodium() {
+        const sorted = sortRanking(getRanking());
+        if (sorted.length === 0) {
+          dom.startPodium.style.display = "none";
+          return;
+        }
+        dom.startPodium.style.display = "block";
+        dom.startPodiumList.innerHTML = "";
+        const medals = ["🥇", "🥈", "🥉"];
+        sorted.slice(0, 3).forEach((r, idx) => {
+          const row = document.createElement("div");
+          row.className = "podium-item";
+          row.innerHTML = `
+            <div class="podium-left">
+              <span>${medals[idx]}</span>
+              <span class="podium-name">${escapeHtml(r.name)}</span>
+            </div>
+            <span class="podium-stats">${r.hits}/27 · ${formatTime(r.timeSec)}</span>
+          `;
+          dom.startPodiumList.appendChild(row);
+        });
+      }
+
+      function renderRankingModal() {
+        const sorted = sortRanking(getRanking());
+        dom.rankingList.innerHTML = "";
+        if (sorted.length === 0) {
+          dom.rankingList.innerHTML = '<div class="empty-state">Todavía no hay puntuaciones registradas.<br/>¡Estrena el rosco de PasaFridama!</div>';
+          return;
+        }
+
+        const medals = ["🥇", "🥈", "🥉"];
+        sorted.forEach((r, idx) => {
+          const row = document.createElement("div");
+          row.className = "ranking-row";
+          row.innerHTML = `
+            <div class="ranking-main">
+              <div class="ranking-pos">${medals[idx] || "#" + (idx + 1)}</div>
+              <div class="ranking-meta">
+                <span class="ranking-name">${escapeHtml(r.name)}</span>
+                <span class="ranking-date">${escapeHtml(r.date || "")}</span>
+              </div>
+            </div>
+            <div class="ranking-right">
+              <div class="ranking-score">
+                <div>✓ ${r.hits} / ✕ ${r.misses}</div>
+                <div style="font-size:0.74rem; color:var(--slate-muted);">⏱ ${formatTime(r.timeSec)}</div>
+              </div>
+              <button class="btn-del-row" type="button" data-del-id="${r.id}" title="Eliminar">✕</button>
+            </div>
+          `;
+          dom.rankingList.appendChild(row);
+        });
+
+        dom.rankingList.querySelectorAll(".btn-del-row").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-del-id");
+            const next = getRanking().filter((item) => item.id !== id);
+            safeSet(KEY_RANKING, JSON.stringify(next));
+            renderRankingModal();
+            renderStartPodium();
+            showToast("Puntuación eliminada");
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* =======================================================================
+         11. CONFETI CORPORATIVO EN CANVAS LIGERO
+         ======================================================================= */
+      function launchConfetti() {
+        try {
+          const canvas = dom.confettiCanvas;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+
+          const colors = ["#26328A", "#0072BC", "#00AEEF", "#E2E8F0", "#FFFFFF"];
+          const pieces = [];
+          for (let i = 0; i < 85; i++) {
+            pieces.push({
+              x: Math.random() * canvas.width,
+              y: -20 - Math.random() * canvas.height * 0.6,
+              w: 6 + Math.random() * 6,
+              h: 4 + Math.random() * 5,
+              vx: (Math.random() - 0.5) * 3,
+              vy: 2.5 + Math.random() * 4,
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 0.2,
+              color: colors[i % colors.length]
+            });
+          }
+
+          let frames = 0;
+          function step() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let alive = false;
+            pieces.forEach((p) => {
+              p.x += p.vx;
+              p.y += p.vy;
+              p.rot += p.vrot;
+              if (p.y < canvas.height + 20) alive = true;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              ctx.restore();
+            });
+            frames++;
+            if (alive && frames < 220) {
+              requestAnimationFrame(step);
+            } else {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+          }
+          requestAnimationFrame(step);
+        } catch (e) {}
+      }
+
+      /* =======================================================================
+         12. PERSISTENCIA DE AJUSTES Y EVENTOS
+         ======================================================================= */
+      function loadSettings() {
+        try {
+          const saved = JSON.parse(safeGet(KEY_SETTINGS, "{}"));
+          if (typeof saved.ttsEnabled === "boolean") state.ttsEnabled = saved.ttsEnabled;
+          if (typeof saved.micEnabled === "boolean") state.micEnabled = saved.micEnabled;
+          if (typeof saved.handsFree === "boolean") state.handsFree = saved.handsFree;
+          if (typeof saved.sfxEnabled === "boolean") state.sfxEnabled = saved.sfxEnabled;
+          if (typeof saved.selectedVoiceURI === "string") state.selectedVoiceURI = saved.selectedVoiceURI;
+        } catch (e) {}
+
+        dom.optTts.checked = state.ttsEnabled;
+        dom.optMic.checked = state.micEnabled;
+        dom.optHandsfree.checked = state.handsFree;
+        dom.optSfx.checked = state.sfxEnabled;
+      }
+
+      function saveSettings() {
+        safeSet(KEY_SETTINGS, JSON.stringify({
+          ttsEnabled: state.ttsEnabled,
+          micEnabled: state.micEnabled,
+          handsFree: state.handsFree,
+          sfxEnabled: state.sfxEnabled,
+          selectedVoiceURI: state.selectedVoiceURI
+        }));
+      }
+
+      function bindEvents() {
+        // Inicio
+        $("btn-start-game").addEventListener("click", startGame);
+        dom.playerNameInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") startGame();
+        });
+        $("btn-start-ranking").addEventListener("click", () => {
+          renderRankingModal();
+          openModal("modal-ranking");
+        });
+        $("btn-start-settings").addEventListener("click", () => {
+          loadVoices();
+          openModal("modal-settings");
+        });
+
+        // Juego
+        $("btn-game-settings").addEventListener("click", () => {
+          loadVoices();
+          openModal("modal-settings");
+        });
+        $("btn-game-exit").addEventListener("click", () => {
+          askConfirm("Salir de la partida", "¿Seguro que quieres abandonar el rosco actual sin guardar?", () => {
+            state.gameActive = false;
+            clearInterval(state.timerId);
+            stopSpeech();
+            stopListening();
+            switchScreen("screen-start");
+          });
+        });
+
+        dom.btnMic.addEventListener("click", startListening);
+        dom.btnHit.addEventListener("click", () => {
+          setVoiceStatus("feedback-ok", "✓ Acierto manual");
+          markCurrent("correct");
+        });
+        dom.btnSkip.addEventListener("click", () => {
+          setVoiceStatus("feedback-skip", "↻ Pasapalabra");
+          markCurrent("skipped");
+        });
+        dom.btnMiss.addEventListener("click", () => {
+          const ans = ROSCO_DATA[state.currentIndex].answer;
+          setVoiceStatus("feedback-err", "✕ Fallo — Era " + ans);
+          markCurrent("wrong");
+        });
+
+        dom.btnRepeat.addEventListener("click", () => {
+          if (!state.gameActive) return;
+          const item = ROSCO_DATA[state.currentIndex];
+          speakText(`${item.rule}. ${item.definition}`);
+        });
+
+        dom.btnPeek.addEventListener("click", () => {
+          state.peekVisible = !state.peekVisible;
+          dom.answerPeek.classList.toggle("visible", state.peekVisible);
+          dom.btnPeek.classList.toggle("active-toggle", state.peekVisible);
+        });
+
+        dom.btnUndo.addEventListener("click", undoLastMove);
+
+        // Final
+        $("btn-play-again").addEventListener("click", () => {
+          dom.playerNameInput.value = "";
+          switchScreen("screen-start");
+          dom.playerNameInput.focus();
+        });
+        $("btn-end-ranking").addEventListener("click", () => {
+          renderRankingModal();
+          openModal("modal-ranking");
+        });
+
+        // Ajustes
+        dom.optTts.addEventListener("change", () => { state.ttsEnabled = dom.optTts.checked; saveSettings(); });
+        dom.optMic.addEventListener("change", () => { state.micEnabled = dom.optMic.checked; saveSettings(); });
+        dom.optHandsfree.addEventListener("change", () => { state.handsFree = dom.optHandsfree.checked; saveSettings(); });
+        dom.optSfx.addEventListener("change", () => { state.sfxEnabled = dom.optSfx.checked; saveSettings(); });
+        dom.optVoiceSelect.addEventListener("change", () => { state.selectedVoiceURI = dom.optVoiceSelect.value; saveSettings(); });
+
+        $("btn-test-tts").addEventListener("click", () => {
+          unlockAudio();
+          speakText("Hola, bienvenidos a PasaFridama, edición especial Navidad.");
+        });
+
+        dom.optLogoFile.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            safeSet(KEY_LOGO, String(reader.result || ""));
+            renderBrandLogos();
+            showToast("Logotipo personalizado cargado");
+          };
+          reader.readAsDataURL(file);
+        });
+
+        $("btn-reset-logo").addEventListener("click", () => {
+          safeRemove(KEY_LOGO);
+          dom.optLogoFile.value = "";
+          renderBrandLogos();
+          showToast("Logotipo oficial restaurado");
+        });
+
+        // Ranking clear
+        $("btn-clear-ranking").addEventListener("click", () => {
+          askConfirm("Reiniciar clasificación", "¿Quieres borrar todas las puntuaciones guardadas?", () => {
+            safeRemove(KEY_RANKING);
+            renderRankingModal();
+            renderStartPodium();
+            showToast("Clasificación reiniciada");
+          });
+        });
+
+        // Cierre de modales
+        document.querySelectorAll("[data-close]").forEach((btn) => {
+          btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
+        });
+        [dom.modalSettings, dom.modalRanking, dom.modalConfirm].forEach((backdrop) => {
+          backdrop.addEventListener("click", (e) => {
+            if (e.target === backdrop) backdrop.classList.remove("open");
+          });
+        });
+
+        dom.btnConfirmCancel.addEventListener("click", () => {
+          confirmCallback = null;
+          closeModal("modal-confirm");
+        });
+        dom.btnConfirmOk.addEventListener("click", () => {
+          const cb = confirmCallback;
+          confirmCallback = null;
+          closeModal("modal-confirm");
+          if (cb) cb();
+        });
+      }
+
+      /* =======================================================================
+         13. ARRANQUE INICIAL
+         ======================================================================= */
+      function init() {
+        initDecorations();
+        loadSettings();
+        renderBrandLogos();
+        buildRoscoDOM();
+        renderStartPodium();
+        bindEvents();
+
+        // Inicializar voces con reintento (Chrome/Safari cargan asíncronamente)
+        loadVoices();
+        try {
+          if ("speechSynthesis" in window && window.speechSynthesis) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+          }
+        } catch (e) {}
+        setTimeout(loadVoices, 500);
+
+        initSpeechRecognition();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
