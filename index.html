@@ -6,7 +6,7 @@
   <title>PasaFridama · Edición Especial Navidad</title>
   <style>
     /* =========================================================================
-       1. VARIABLES CORPORATIVAS FRIDAMA ("BLANCA NAVIDAD CORPORATIVA")
+       1. PALETA CORPORATIVA FRIDAMA ("BLANCA NAVIDAD CORPORATIVA")
        ========================================================================= */
     :root {
       --white: #ffffff;
@@ -28,7 +28,7 @@
       --state-skip-light: #fef3c7;
 
       --shadow-card: 0 10px 28px rgba(38, 50, 138, 0.10);
-      --shadow-btn: 0 6px 16px rgba(0, 114, 188, 0.25);
+      --shadow-btn: 0 6px 16px rgba(0, 114, 188, 0.26);
       --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
@@ -86,7 +86,6 @@
       100% { opacity: 1; transform: scale(1.15); }
     }
 
-    /* Copos de nieve ligeros con CSS puro */
     .snow-layer {
       position: fixed;
       inset: 0;
@@ -99,8 +98,8 @@
       position: absolute;
       top: -12px;
       border-radius: 50%;
-      background: rgba(0, 174, 239, 0.25);
-      box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+      background: rgba(0, 174, 239, 0.24);
+      box-shadow: 0 0 4px rgba(255, 255, 255, 0.85);
       animation: snowFall linear infinite;
     }
 
@@ -195,40 +194,13 @@
       display: block;
     }
 
-    .brand-lockup-custom {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pasa-custom-word {
-      position: relative;
-      display: inline-block;
-      font-size: clamp(2.2rem, 11vw, 3.2rem);
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: -1.5px;
-      color: var(--fridama-indigo);
-      line-height: 1;
-    }
-
-    .fridama-custom-img {
-      max-height: 68px;
-      max-width: 90%;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-
     .brand-subtitle {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--fridama-indigo);
       background: var(--ice-soft);
@@ -241,7 +213,24 @@
       font-size: 0.92rem;
       color: var(--slate-muted);
       line-height: 1.45;
-      max-width: 380px;
+      max-width: 390px;
+    }
+
+    .rules-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .rule-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--fridama-blue);
+      background: var(--ice-bg);
+      border: 1px solid var(--ice-border);
+      border-radius: 999px;
+      padding: 5px 11px;
     }
 
     .input-group {
@@ -398,7 +387,7 @@
     }
 
     /* =========================================================================
-       5. PANTALLA DE JUEGO (BARRA SUPERIOR + ROSCO + TARJETA + CONTROLES)
+       5. PANTALLA DE JUEGO (BARRA SUPERIOR + ROSCO + PREGUNTA + VOZ/ESCRITO)
        ========================================================================= */
     .top-bar {
       background: rgba(255, 255, 255, 0.96);
@@ -434,10 +423,11 @@
     .hud-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-size: 0.78rem;
       font-weight: 800;
       color: var(--slate-muted);
+      flex-wrap: wrap;
     }
 
     .hud-player {
@@ -451,7 +441,7 @@
     .hud-stats-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .stat-pill {
@@ -460,7 +450,7 @@
       gap: 4px;
       padding: 4px 8px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
     }
 
@@ -481,7 +471,7 @@
       color: var(--fridama-indigo);
       border-radius: 11px;
       padding: 7px 9px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -497,13 +487,13 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 4px 0;
+      padding: 2px 0;
     }
 
     .rosco-stage {
       position: relative;
-      width: min(88vw, 332px);
-      height: min(88vw, 332px);
+      width: min(86vw, 326px);
+      height: min(86vw, 326px);
       margin: 0 auto;
     }
 
@@ -556,7 +546,6 @@
       box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35);
     }
 
-    /* Centro del rosco */
     .rosco-center {
       position: absolute;
       inset: 42px;
@@ -570,13 +559,13 @@
       justify-content: center;
       text-align: center;
       padding: 14px;
-      gap: 6px;
+      gap: 5px;
     }
 
     .center-rule {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 900;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       color: var(--fridama-blue);
       background: var(--ice-soft);
@@ -586,7 +575,7 @@
     }
 
     .center-letter {
-      font-size: 3.6rem;
+      font-size: 3.5rem;
       font-weight: 900;
       line-height: 1;
       color: var(--fridama-indigo);
@@ -599,43 +588,60 @@
       color: var(--slate-muted);
     }
 
-    /* Tarjeta de definición */
+    /* Tarjeta de definición con botón Repetir integrado */
     .clue-card {
-      padding: 15px 16px;
+      padding: 14px 15px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
+    .clue-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .clue-badge {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: var(--fridama-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-repeat-inline {
+      border: 1.5px solid var(--ice-border);
+      background: var(--ice-bg);
+      color: var(--fridama-indigo);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-repeat-inline:active {
+      transform: scale(0.95);
+    }
+
     .clue-text {
-      font-size: 1.04rem;
+      font-size: 1.03rem;
       line-height: 1.45;
       font-weight: 700;
       color: var(--navy-text);
       text-align: center;
-      min-height: 54px;
+      min-height: 50px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .answer-peek {
-      display: none;
-      text-align: center;
-      background: var(--ice-soft);
-      border: 1.5px dashed var(--fridama-blue);
-      border-radius: 12px;
-      padding: 7px 12px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--fridama-indigo);
-    }
-
-    .answer-peek.visible {
-      display: block;
-    }
-
-    /* Estado de voz / micrófono */
+    /* Barra de estado / feedback en vivo */
     .voice-status {
       display: flex;
       align-items: center;
@@ -648,8 +654,9 @@
       border: 1px solid var(--ice-border);
       border-radius: 12px;
       padding: 8px 12px;
-      min-height: 36px;
+      min-height: 38px;
       text-align: center;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
     }
 
     .voice-status.listening {
@@ -676,123 +683,151 @@
       color: #92400e;
     }
 
-    .mic-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--state-wrong);
+    /* Animación de ondas cuando escucha */
+    .sound-waves {
       display: none;
-      animation: micBlink 0.9s infinite;
+      align-items: center;
+      gap: 3px;
+      height: 16px;
     }
 
-    .voice-status.listening .mic-dot {
-      display: inline-block;
+    .voice-status.listening .sound-waves {
+      display: inline-flex;
     }
 
-    @keyframes micBlink {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.75); }
+    .wave-bar {
+      width: 3px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--fridama-cyan);
+      animation: waveBounce 0.7s infinite ease-in-out alternate;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; background: var(--fridama-blue); }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; background: var(--fridama-indigo); }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; background: var(--fridama-cyan); }
+
+    @keyframes waveBounce {
+      0% { height: 5px; }
+      100% { height: 16px; }
     }
 
-    /* Controles de acción */
+    /* Controles de respuesta (SOLO VOZ, ESCRITO Y PASAPALABRA) */
     .controls-stack {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
     .btn-mic {
       width: 100%;
-      background: linear-gradient(135deg, var(--fridama-blue), var(--fridama-cyan));
+      background: linear-gradient(135deg, var(--fridama-indigo) 0%, var(--fridama-blue) 55%, var(--fridama-cyan) 100%);
       color: var(--white);
       box-shadow: var(--shadow-btn);
-      padding: 15px 18px;
-      font-size: 1.02rem;
+      padding: 16px 18px;
+      font-size: 1.06rem;
+      position: relative;
+      overflow: hidden;
     }
 
     .btn-mic.listening {
       background: linear-gradient(135deg, #dc2626, #ef4444);
-      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);
+      box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.22), 0 6px 18px rgba(220, 38, 38, 0.35);
+      animation: micPulseBtn 1.1s infinite ease-in-out;
     }
 
-    .manual-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+    @keyframes micPulseBtn {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28), 0 6px 18px rgba(220, 38, 38, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.12), 0 6px 20px rgba(220, 38, 38, 0.45); }
+    }
+
+    .typed-form {
+      display: flex;
       gap: 8px;
+      width: 100%;
     }
 
-    .btn-hit {
-      background: linear-gradient(135deg, #16a34a, #22c55e);
+    .typed-input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy-text);
+      background: var(--white);
+      border: 2px solid var(--ice-border);
+      border-radius: 14px;
+      outline: none;
+    }
+
+    .typed-input:focus {
+      border-color: var(--fridama-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 174, 239, 0.15);
+    }
+
+    .btn-send {
+      background: var(--fridama-indigo);
       color: var(--white);
-      padding: 13px 8px;
-      font-size: 0.92rem;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.26);
+      padding: 13px 16px;
+      font-size: 0.94rem;
+      border-radius: 14px;
+      flex-shrink: 0;
     }
 
-    .btn-skip {
+    .btn-skip-full {
+      width: 100%;
       background: linear-gradient(135deg, #d97706, #f59e0b);
       color: var(--white);
-      padding: 13px 8px;
-      font-size: 0.88rem;
-      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.26);
-    }
-
-    .btn-miss {
-      background: linear-gradient(135deg, #dc2626, #ef4444);
-      color: var(--white);
-      padding: 13px 8px;
-      font-size: 0.92rem;
-      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.26);
-    }
-
-    .aux-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 7px;
-    }
-
-    .btn-aux {
-      background: var(--white);
-      border: 1.5px solid var(--ice-border);
-      color: var(--slate-muted);
-      border-radius: 12px;
-      padding: 10px 6px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-aux.active-toggle {
-      background: var(--ice-soft);
-      color: var(--fridama-indigo);
-      border-color: var(--fridama-blue);
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
     }
 
     /* =========================================================================
-       6. PANTALLA FINAL (RESUMEN + REVISIÓN DE LAS 27 PALABRAS)
+       6. PANTALLA FINAL (TARJETA OFICIAL DE RESULTADO + COMPARTIR + SOLUCIONES)
        ========================================================================= */
-    .end-card {
-      text-align: center;
+    .result-card {
+      background: linear-gradient(180deg, var(--white) 0%, var(--ice-bg) 100%);
+      border: 2px solid var(--fridama-blue);
+      border-radius: 24px;
+      padding: 20px 16px;
+      box-shadow: 0 14px 34px rgba(38, 50, 138, 0.14);
       display: flex;
       flex-direction: column;
-      gap: 14px;
       align-items: center;
+      text-align: center;
+      gap: 13px;
     }
 
-    .end-badge {
-      font-size: 0.84rem;
+    .result-header-tag {
+      font-size: 0.72rem;
       font-weight: 900;
-      color: var(--fridama-indigo);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--fridama-blue);
       background: var(--ice-soft);
-      border: 1.5px solid var(--ice-border);
-      padding: 6px 16px;
+      border: 1px solid var(--ice-border);
+      padding: 5px 14px;
       border-radius: 999px;
     }
 
-    .end-title {
-      font-size: 1.55rem;
+    .result-player-name {
+      font-size: 1.5rem;
       font-weight: 900;
       color: var(--fridama-indigo);
+      line-height: 1.15;
+    }
+
+    .result-rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--fridama-indigo), var(--fridama-blue));
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(38, 50, 138, 0.24);
     }
 
     .end-stats-grid {
@@ -803,17 +838,17 @@
     }
 
     .end-stat-box {
-      background: var(--ice-bg);
+      background: var(--white);
       border: 1.5px solid var(--ice-border);
       border-radius: 14px;
-      padding: 12px 6px;
+      padding: 11px 6px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .end-stat-val {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       font-weight: 900;
       color: var(--fridama-indigo);
     }
@@ -822,49 +857,89 @@
     .end-stat-val.red { color: var(--state-wrong); }
 
     .end-stat-lbl {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       color: var(--slate-muted);
       text-transform: uppercase;
     }
 
-    .review-details {
+    /* Cuadrícula visual de las 27 letras */
+    .result-grid-wrap {
       width: 100%;
-      text-align: left;
-      background: var(--ice-bg);
+      background: var(--white);
       border: 1.5px solid var(--ice-border);
       border-radius: 16px;
-      overflow: hidden;
+      padding: 12px 10px;
     }
 
-    .review-details summary {
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--fridama-indigo);
-      cursor: pointer;
-      list-style: none;
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 5px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .result-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: var(--white);
     }
 
+    .result-cell.correct { background: var(--state-correct); }
+    .result-cell.wrong { background: var(--state-wrong); }
+
+    .verify-footer {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--slate-muted);
+      background: var(--ice-soft);
+      border-radius: 10px;
+      padding: 7px 12px;
+    }
+
+    .verify-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--fridama-indigo);
+      font-weight: 900;
+      letter-spacing: 0.6px;
+    }
+
+    .btn-share {
+      width: 100%;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.28);
+      font-size: 1.04rem;
+      padding: 15px 18px;
+    }
+
+    /* Soluciones desplegables SOLO al terminar */
     .review-list {
-      max-height: 280px;
+      max-height: 340px;
       overflow-y: auto;
-      padding: 0 12px 12px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .review-item {
-      background: var(--white);
+      background: var(--ice-bg);
       border: 1px solid var(--ice-border);
       border-left: 5px solid var(--fridama-blue);
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-radius: 12px;
+      padding: 9px 11px;
       font-size: 0.84rem;
+      text-align: left;
     }
 
     .review-item.correct { border-left-color: var(--state-correct); }
@@ -873,19 +948,28 @@
     .review-head {
       display: flex;
       justify-content: space-between;
-      font-weight: 800;
+      align-items: center;
+      font-weight: 900;
       color: var(--navy-text);
+      margin-bottom: 3px;
+      gap: 8px;
+    }
+
+    .review-given {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--fridama-blue);
       margin-bottom: 3px;
     }
 
     .review-def {
       color: var(--slate-muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       line-height: 1.35;
     }
 
     /* =========================================================================
-       7. MODALES (AJUSTES, CLASIFICACIÓN Y CONFIRMACIÓN)
+       7. MODALES (AJUSTES, CLASIFICACIÓN, SOLUCIONES Y CONFIRMACIÓN)
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -927,7 +1011,7 @@
     }
 
     .modal-title {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 900;
       color: var(--fridama-indigo);
     }
@@ -972,7 +1056,6 @@
       color: var(--slate-muted);
     }
 
-    /* Switch CSS */
     .switch {
       position: relative;
       display: inline-block;
@@ -1015,6 +1098,30 @@
 
     .switch input:checked + .slider::before {
       transform: translateX(20px);
+    }
+
+    .range-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      background: var(--ice-bg);
+      border: 1px solid var(--ice-border);
+      border-radius: 13px;
+    }
+
+    .range-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--navy-text);
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--fridama-blue);
+      cursor: pointer;
     }
 
     .select-input {
@@ -1172,18 +1279,24 @@
 
   <main class="app-container">
     <!-- =====================================================================
-         PANTALLA 1: INICIO
+         PANTALLA 1: INICIO (MODO COMPETICIÓN QR)
          ===================================================================== -->
     <section id="screen-start" class="screen active">
       <div class="card start-card">
         <div class="brand-lockup-wrap">
           <div id="brand-lockup" class="brand-lockup" aria-label="PASAFRIDAMA"></div>
-          <span class="brand-subtitle">❄️ Edición Especial Navidad ❄️</span>
+          <span class="brand-subtitle">❄️ Competición Especial Navidad ❄️</span>
         </div>
 
         <p class="start-desc">
-          El rosco de 27 letras de la A a la Z con preguntas de Fridama, electricidad, climatización y guiños de oficina.
+          Completa el rosco de 27 letras respondiendo por voz o por escrito. Sin trampas: el juego valida tus respuestas automáticamente y cronometra tu tiempo para el ranking.
         </p>
+
+        <div class="rules-pills">
+          <span class="rule-pill">🎙️ Voz o Texto</span>
+          <span class="rule-pill">⏱️ Desempate por tiempo</span>
+          <span class="rule-pill">📤 Resultado compartible</span>
+        </div>
 
         <div class="input-group">
           <label class="input-label" for="player-name-input">Nombre del concursante</label>
@@ -1201,7 +1314,7 @@
         </div>
 
         <button id="btn-start-game" class="btn btn-primary" type="button">
-          ▶ Empezar Rosco
+          ▶ ¡Jugar Rosco!
         </button>
 
         <div class="btn-row-2">
@@ -1221,7 +1334,7 @@
     </section>
 
     <!-- =====================================================================
-         PANTALLA 2: EL ROSCO (JUEGO)
+         PANTALLA 2: EL ROSCO (COMPETICIÓN SIN BOTONES DE TRAMPA)
          ===================================================================== -->
     <section id="screen-game" class="screen">
       <header class="top-bar">
@@ -1246,54 +1359,69 @@
       <div class="rosco-section">
         <div class="rosco-stage" id="rosco-stage">
           <div class="rosco-center">
-            <span class="center-rule" id="center-rule">EMPIEZA POR A</span>
+            <span class="center-rule" id="center-rule">EMPIEZA POR LA A</span>
             <div class="center-letter" id="center-letter">A</div>
             <span class="center-round" id="center-round">Vuelta 1 · 1/27</span>
           </div>
         </div>
       </div>
 
-      <!-- Definición y estado de voz -->
+      <!-- Tarjeta de definición + botón Repetir + estado en vivo -->
       <div class="card clue-card">
+        <div class="clue-top-row">
+          <span class="clue-badge" id="clue-badge">Empieza por la A</span>
+          <button id="btn-repeat" class="btn-repeat-inline" type="button">🔊 Repetir</button>
+        </div>
         <div class="clue-text" id="clue-text">Preparando pregunta...</div>
-        <div class="answer-peek" id="answer-peek">Respuesta: —</div>
         <div class="voice-status" id="voice-status">
-          <span class="mic-dot"></span>
-          <span id="voice-status-text">Pulsa el micrófono o usa los botones</span>
+          <span class="sound-waves" aria-hidden="true">
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+          </span>
+          <span id="voice-status-text">Pulsa para hablar o escribe tu respuesta</span>
         </div>
       </div>
 
-      <!-- Controles principales -->
+      <!-- Controles de competición: VOZ + ESCRITO + PASAPALABRA -->
       <div class="controls-stack">
         <button id="btn-mic" class="btn btn-mic" type="button">
-          🎤 Responder con Voz
+          🎙️ Pulsar para hablar
         </button>
 
-        <div class="manual-grid">
-          <button id="btn-hit" class="btn btn-hit" type="button">✓ Acierto</button>
-          <button id="btn-skip" class="btn btn-skip" type="button">↻ Pasapalabra</button>
-          <button id="btn-miss" class="btn btn-miss" type="button">✕ Fallo</button>
-        </div>
+        <form id="typed-form" class="typed-form" autocomplete="off">
+          <input
+            id="typed-input"
+            class="typed-input"
+            type="text"
+            maxlength="45"
+            placeholder="O escribe tu respuesta..."
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          />
+          <button id="btn-send-typed" class="btn btn-send" type="submit">Enviar</button>
+        </form>
 
-        <div class="aux-grid">
-          <button id="btn-repeat" class="btn-aux" type="button">🔊 Repetir</button>
-          <button id="btn-peek" class="btn-aux" type="button">👁️ Respuesta</button>
-          <button id="btn-undo" class="btn-aux" type="button">↩ Corregir</button>
-        </div>
+        <button id="btn-skip" class="btn btn-skip-full" type="button">
+          ⏭️ Pasapalabra
+        </button>
       </div>
     </section>
 
     <!-- =====================================================================
-         PANTALLA 3: FINAL DEL ROSCO
+         PANTALLA 3: TARJETA OFICIAL DE RESULTADO
          ===================================================================== -->
     <section id="screen-end" class="screen">
-      <div class="card end-card">
-        <span class="end-badge" id="end-rank-badge">🏆 Puesto #1 en el ranking</span>
-        <h2 class="end-title" id="end-player-title">¡Rosco completado!</h2>
+      <div class="result-card">
+        <span class="result-header-tag">❄️ Tarjeta Oficial · PasaFridama ❄️</span>
+        <h2 class="result-player-name" id="end-player-name">Jugador</h2>
+        <div class="result-rank-badge" id="end-rank-title">🏆 Leyenda de Fridama</div>
 
         <div class="end-stats-grid">
           <div class="end-stat-box">
-            <span class="end-stat-val green" id="end-hits">0</span>
+            <span class="end-stat-val green" id="end-hits">0/27</span>
             <span class="end-stat-lbl">Aciertos</span>
           </div>
           <div class="end-stat-box">
@@ -1306,20 +1434,29 @@
           </div>
         </div>
 
-        <details class="review-details">
-          <summary>
-            <span>📋 Revisar las 27 respuestas</span>
-            <span>▾</span>
-          </summary>
-          <div id="review-list" class="review-list"></div>
-        </details>
+        <div class="result-grid-wrap">
+          <div class="result-grid" id="end-letter-grid"></div>
+        </div>
+
+        <div class="verify-footer">
+          <span id="end-finish-time">Finalizado 00:00</span>
+          <span class="verify-code" id="end-verify-code">PF-00-0000-XX</span>
+        </div>
+
+        <button id="btn-share-result" class="btn btn-share" type="button">
+          📤 Compartir resultado
+        </button>
+
+        <button id="btn-open-solutions" class="btn btn-secondary" type="button" style="width:100%;">
+          📋 Ver soluciones del rosco
+        </button>
 
         <div class="btn-row-2">
-          <button id="btn-play-again" class="btn btn-primary" type="button" style="font-size:0.95rem; padding:13px;">
+          <button id="btn-play-again" class="btn btn-primary" type="button" style="font-size:0.94rem; padding:13px;">
             ↻ Jugar otra vez
           </button>
           <button id="btn-end-ranking" class="btn btn-secondary" type="button">
-            🏆 Ver clasificación
+            🏆 Clasificación
           </button>
         </div>
       </div>
@@ -1327,7 +1464,7 @@
   </main>
 
   <!-- =======================================================================
-       MODAL: AJUSTES DE VOZ, AUDIO Y LOGOTIPO
+       MODAL: AJUSTES DE VOZ Y AUDIO
        ======================================================================= -->
   <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-box">
@@ -1339,7 +1476,7 @@
       <div class="setting-row">
         <div class="setting-info">
           <span class="setting-label">Lectura automática</span>
-          <span class="setting-sub">Lee la regla y la definición al pasar de letra</span>
+          <span class="setting-sub">Lee la letra y definición al pasar de turno</span>
         </div>
         <label class="switch">
           <input type="checkbox" id="opt-tts" checked />
@@ -1349,19 +1486,8 @@
 
       <div class="setting-row">
         <div class="setting-info">
-          <span class="setting-label">Reconocimiento de voz</span>
-          <span class="setting-sub">Permite responder hablando por el micrófono</span>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="opt-mic" checked />
-          <span class="slider"></span>
-        </label>
-      </div>
-
-      <div class="setting-row">
-        <div class="setting-info">
           <span class="setting-label">Modo Manos Libres</span>
-          <span class="setting-sub">Activa el micrófono 350 ms tras terminar de leer</span>
+          <span class="setting-sub">Abre el micro automáticamente 450 ms tras leer</span>
         </div>
         <label class="switch">
           <input type="checkbox" id="opt-handsfree" />
@@ -1372,7 +1498,7 @@
       <div class="setting-row">
         <div class="setting-info">
           <span class="setting-label">Efectos de sonido</span>
-          <span class="setting-sub">Tonos rápidos para acierto, fallo y pasapalabra</span>
+          <span class="setting-sub">Tonos suaves para acierto, fallo y pasapalabra</span>
         </div>
         <label class="switch">
           <input type="checkbox" id="opt-sfx" checked />
@@ -1380,36 +1506,44 @@
         </label>
       </div>
 
+      <div class="range-wrap">
+        <div class="range-head">
+          <span>Velocidad de lectura</span>
+          <span id="opt-rate-val" style="color:var(--fridama-blue);">1.08x</span>
+        </div>
+        <input id="opt-rate" class="range-input" type="range" min="0.9" max="1.3" step="0.02" value="1.08" />
+      </div>
+
       <div class="input-group">
-        <label class="input-label" for="opt-voice-select">Voz de lectura (Español)</label>
+        <label class="input-label" for="opt-voice-select">Voz de lectura (⭐ = recomendada)</label>
         <select id="opt-voice-select" class="select-input">
-          <option value="">Automática (es-ES)</option>
+          <option value="">Automática (mejor voz en español)</option>
         </select>
         <button id="btn-test-tts" class="btn btn-secondary" type="button" style="margin-top:4px;">
-          🔊 Probar lectura ahora
+          🔊 Probar voz
         </button>
       </div>
 
       <div class="diag-box" id="diag-box">
-        <div><strong>Diagnóstico de audio:</strong></div>
-        <div id="diag-tts">Lectura (SpeechSynthesis): comprobando...</div>
-        <div id="diag-stt">Micrófono (SpeechRecognition): comprobando...</div>
+        <div><strong>Diagnóstico de voz y micrófono:</strong></div>
         <div id="diag-voices">Voces en español detectadas: 0</div>
+        <div id="diag-selected">Voz seleccionada: Automática</div>
+        <div id="diag-stt">Micrófono (SpeechRecognition): comprobando...</div>
         <div id="diag-last">Último estado: Listo</div>
       </div>
+    </div>
+  </div>
 
-      <div class="input-group">
-        <label class="input-label">Logotipo personalizado (opcional)</label>
-        <div class="btn-row-2">
-          <label class="btn btn-secondary" style="font-size:0.82rem; padding:10px; cursor:pointer;">
-            🖼️ Subir PNG/SVG
-            <input type="file" id="opt-logo-file" accept="image/png,image/svg+xml,image/jpeg,image/webp" style="display:none;" />
-          </label>
-          <button id="btn-reset-logo" class="btn btn-secondary" type="button" style="font-size:0.82rem; padding:10px;">
-            ↺ Restaurar oficial
-          </button>
-        </div>
+  <!-- =======================================================================
+       MODAL: SOLUCIONES DEL ROSCO (DISPONIBLE SOLO AL TERMINAR)
+       ======================================================================= -->
+  <div id="modal-solutions" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="solutions-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="solutions-title">📋 Soluciones del Rosco</h3>
+        <button class="btn-close-modal" type="button" data-close="modal-solutions">✕</button>
       </div>
+      <div id="solutions-list" class="review-list"></div>
     </div>
   </div>
 
@@ -1440,7 +1574,7 @@
       <p id="confirm-msg" style="font-size:0.9rem; color:var(--slate-muted); line-height:1.45;"></p>
       <div class="btn-row-2">
         <button id="btn-confirm-cancel" class="btn btn-secondary" type="button">Cancelar</button>
-        <button id="btn-confirm-ok" class="btn btn-miss" type="button" style="padding:12px;">Confirmar</button>
+        <button id="btn-confirm-ok" class="btn" type="button" style="background:var(--state-wrong); color:#fff; padding:12px;">Confirmar</button>
       </div>
     </div>
   </div>
@@ -1453,37 +1587,41 @@
       "use strict";
 
       /* =======================================================================
-         1. DATOS EXACTOS DE LAS 27 PALABRAS Y DEFINICIONES
+         1. LAS 27 PALABRAS, REGLAS, DEFINICIONES EXACTAS Y ALIAS FONÉTICOS
          ======================================================================= */
       const ROSCO_DATA = [
-        { letter: "A", rule: "Empieza por A", answer: "Acometida", definition: "Parte de la instalación que conecta un edificio con la red... y no sería la primera vez que nos arde alguna.", aliases: ["acometida"] },
-        { letter: "B", rule: "Empieza por B", answer: "Búfalo", definition: "Animal salvaje cuyo nombre, visto lo visto en la cena del año pasado, resulta bastante peligroso pronunciar en voz alta.", aliases: ["bufalo", "búfalo"] },
-        { letter: "C", rule: "Empieza por C", answer: "Cookies", definition: "Casi siempre cargan con la culpa cuando viene Víctor a arreglarte el ordenador.", aliases: ["cookies", "cukis", "kukis", "coquis", "cuquis", "cookie", "galletas"] },
-        { letter: "D", rule: "Empieza por D", answer: "Diferencial", definition: "Protección del cuadro eléctrico que te salva de un calambrazo.", aliases: ["diferencial", "interruptor diferencial"] },
-        { letter: "E", rule: "Empieza por E", answer: "Equipo", definition: "Uno de los 4 nuevos valores de Fridama.", aliases: ["equipo", "trabajo en equipo"] },
-        { letter: "F", rule: "Empieza por F", answer: "Froiz", definition: "Supermercado de confianza en el que tomar un café en buena compañía.", aliases: ["froiz", "frois", "froy", "froyz", "froix"] },
-        { letter: "G", rule: "Empieza por G", answer: "Grupo electrógeno", definition: "(Dos palabras) Máquina ruidosa que entra a generar corriente cuando la red eléctrica se coge el día libre.", aliases: ["grupo electrogeno", "electrogeno", "grupo electrógeno"] },
-        { letter: "H", rule: "Contiene la H", answer: "Churrasco", definition: "Festín a la brasa que ostenta el título al mejor team building hasta la fecha.", aliases: ["churrasco"] },
-        { letter: "I", rule: "Empieza por I", answer: "Inverdama", definition: "Grupo empresarial al que pertenecemos.", aliases: ["inverdama", "inberdama", "inver dama", "inber dama"] },
-        { letter: "J", rule: "Empieza por J", answer: "Julio", definition: "Unidad de energía en física y esperado mes en el que arranca el horario de verano.", aliases: ["julio", "julios"] },
-        { letter: "K", rule: "Empieza por K", answer: "Kilovatio", definition: "Mil vatios.", aliases: ["kilovatio", "kilowatio", "kilovatios", "kilowatios", "kw"] },
-        { letter: "L", rule: "Empieza por L", answer: "Lorena", definition: "Compañera nuestra que lo mismo coge una llamada que pasa lista en la oficina.", aliases: ["lorena", "lore"] },
-        { letter: "M", rule: "Empieza por M", answer: "Madrugar", definition: "Lo que conviene hacer si no quieres cruzar la puerta pasadas las nueve y acabar pagando el desayuno.", aliases: ["madrugar"] },
-        { letter: "N", rule: "Empieza por N", answer: "Navidad", definition: "Única época del año en la que llevar un jersey con un rosco en el pecho puede darte premio.", aliases: ["navidad", "navidades"] },
-        { letter: "Ñ", rule: "Contiene la Ñ", answer: "Coruña", definition: "Provincia en la que se ubican las oficinas centrales de Fridama.", aliases: ["coruna", "coruña", "a coruna", "a coruña", "la coruna", "la coruña"] },
-        { letter: "O", rule: "Empieza por O", answer: "Ohmio", definition: "Unidad de medida de la resistencia eléctrica.", aliases: ["ohmio", "ohmios", "omio", "omios", "ohm"] },
-        { letter: "P", rule: "Empieza por P", answer: "Pichón", definition: "Cría de la paloma... y apodo de ilustre compañero con mucho tacto y empatía.", aliases: ["pichon", "pichón"] },
-        { letter: "Q", rule: "Contiene la Q", answer: "Adquio", definition: "Ecosistema del grupo con Guillermo de cerebro.", aliases: ["adquio", "adkio", "atquio", "aquio", "adquis", "adquio", "adquió"] },
-        { letter: "R", rule: "Empieza por R", answer: "Reloj", definition: "Regalo que le hicieron este año a los que cumplieron 20 años en la empresa.", aliases: ["reloj", "relojes"] },
-        { letter: "S", rule: "Empieza por S", answer: "Simon", definition: "Comparte nombre con una famosa marca de mecanismos eléctricos, pero este es corredor profesional y también hace cafés.", aliases: ["simon", "simón", "saimon"] },
-        { letter: "T", rule: "Empieza por T", answer: "Tortilla", definition: "Manjar que funciona como moneda oficial en los cumpleaños y apuestas de Fridama.", aliases: ["tortilla", "tortilla de patata", "tortilla de patatas"] },
-        { letter: "U", rule: "Empieza por U", answer: "Urgencia", definition: "Lo más probable es que surja un viernes a las 15h.", aliases: ["urgencia", "urgencias"] },
-        { letter: "V", rule: "Empieza por V", answer: "Vacaciones", definition: "Lo que me voy a ganar con mi jersey PasaFridama si se hace justicia hoy.", aliases: ["vacaciones", "vacacion"] },
-        { letter: "W", rule: "Empieza por W", answer: "Whisky", definition: "Bebida espirituosa que puede ser el plan B en cuanto se termina el tequila.", aliases: ["whisky", "whiskey", "wiski", "guiski", "güiski", "guisqui", "wisqui"] },
-        { letter: "X", rule: "Contiene la X", answer: "Petrix", definition: "Nombre artístico de nuestro compañero compositor.", aliases: ["petrix", "petris", "petriks", "petricks", "petric"] },
-        { letter: "Y", rule: "Contiene la Y", answer: "Spotify", definition: "Aplicación que nos facilita el buen ambiente en la oficina.", aliases: ["spotify", "espotifai", "spotifai", "espotify", "spoti"] },
-        { letter: "Z", rule: "Empieza por Z", answer: "Zara", definition: "Principal cadena de nuestro gran cliente; si sus tiendas brillan y están a la temperatura perfecta, ya sabes quién pasó por allí.", aliases: ["zara", "sara"] }
+        { letter: "A", type: "starts", rule: "Empieza por la A", answer: "Acometida", definition: "Parte de la instalación que conecta un edificio con la red... y no sería la primera vez que nos arde alguna.", aliases: ["acometida", "acometidas"] },
+        { letter: "B", type: "starts", rule: "Empieza por la B", answer: "Búfalo", definition: "Animal salvaje cuyo nombre, visto lo visto en la cena del año pasado, resulta bastante peligroso pronunciar en voz alta.", aliases: ["bufalo", "bufalos"] },
+        { letter: "C", type: "starts", rule: "Empieza por la C", answer: "Cookies", definition: "Casi siempre cargan con la culpa cuando viene Víctor a arreglarte el ordenador.", aliases: ["cookies", "cookie", "cuquis", "cuqui", "coquis", "coqui", "kukis", "kuki", "cukis", "cuki", "cokis", "coki", "galletas"] },
+        { letter: "D", type: "starts", rule: "Empieza por la D", answer: "Diferencial", definition: "Protección del cuadro eléctrico que te salva de un calambrazo.", aliases: ["diferencial", "interruptor diferencial", "diferenciales"] },
+        { letter: "E", type: "starts", rule: "Empieza por la E", answer: "Equipo", definition: "Uno de los 4 nuevos valores de Fridama.", aliases: ["equipo", "trabajo en equipo", "equipos"] },
+        { letter: "F", type: "starts", rule: "Empieza por la F", answer: "Froiz", definition: "Supermercado de confianza en el que tomar un café en buena compañía.", aliases: ["froiz", "frois", "froy", "froys", "froid", "freud", "froi", "flois", "froz", "supermercados froiz", "supermercado froiz", "trois"] },
+        { letter: "G", type: "starts", rule: "Empieza por la G", answer: "Grupo electrógeno", definition: "(Dos palabras) Máquina ruidosa que entra a generar corriente cuando la red eléctrica se coge el día libre.", aliases: ["grupo electrogeno", "grupos electrogenos", "grupo electrogena", "grupo electro geno"] },
+        { letter: "H", type: "contains", rule: "Contiene la H", answer: "Churrasco", definition: "Festín a la brasa que ostenta el título al mejor team building hasta la fecha.", aliases: ["churrasco", "churrascos", "churrasco gallego"] },
+        { letter: "I", type: "starts", rule: "Empieza por la I", answer: "Inverdama", definition: "Grupo empresarial al que pertenecemos.", aliases: ["inverdama", "inver dama", "inberdama", "inber dama", "imberdama", "inverdamas", "inverdana", "invergamma", "inverda"] },
+        { letter: "J", type: "starts", rule: "Empieza por la J", answer: "Julio", definition: "Unidad de energía en física y esperado mes en el que arranca el horario de verano.", aliases: ["julio", "mes de julio", "julios"] },
+        { letter: "K", type: "starts", rule: "Empieza por la K", answer: "Kilovatio", definition: "Mil vatios.", aliases: ["kilovatio", "kilovatios", "kilowatio", "kilowatios", "quilovatio", "quilovatios", "kilobatio", "kilobatios", "kw"] },
+        { letter: "L", type: "starts", rule: "Empieza por la L", answer: "Lorena", definition: "Compañera nuestra que lo mismo coge una llamada que pasa lista en la oficina.", aliases: ["lorena"] },
+        { letter: "M", type: "starts", rule: "Empieza por la M", answer: "Madrugar", definition: "Lo que conviene hacer si no quieres cruzar la puerta pasadas las nueve y acabar pagando el desayuno.", aliases: ["madrugar", "madruga", "madrugando"] },
+        { letter: "N", type: "starts", rule: "Empieza por la N", answer: "Navidad", definition: "Única época del año en la que llevar un jersey con un rosco en el pecho puede darte premio.", aliases: ["navidad", "navidades"] },
+        { letter: "Ñ", type: "contains", rule: "Contiene la Ñ", answer: "Coruña", definition: "Provincia en la que se ubican las oficinas centrales de Fridama.", aliases: ["coruna", "a coruna", "la coruna", "coruña", "a coruña", "la coruña"] },
+        { letter: "O", type: "starts", rule: "Empieza por la O", answer: "Ohmio", definition: "Unidad de medida de la resistencia eléctrica.", aliases: ["ohmio", "ohmios", "omio", "omios", "homio", "homios", "omnio", "omnios", "homnio", "ohmnio", "ohm"] },
+        { letter: "P", type: "starts", rule: "Empieza por la P", answer: "Pichón", definition: "Cría de la paloma... y apodo de ilustre compañero con mucho tacto y empatía.", aliases: ["pichon", "pichón", "pichones"] },
+        { letter: "Q", type: "contains", rule: "Contiene la Q", answer: "Adquio", definition: "Ecosistema del grupo con Guillermo de cerebro.", aliases: ["adquio", "adquió", "aquio", "adkio", "akio", "atquio", "atrio", "adqio", "asquio", "alquio", "adcio", "adquilo", "adquios", "atkio", "aquillo"] },
+        { letter: "R", type: "starts", rule: "Empieza por la R", answer: "Reloj", definition: "Regalo que le hicieron este año a los que cumplieron 20 años en la empresa.", aliases: ["reloj", "relojes", "relo"] },
+        { letter: "S", type: "starts", rule: "Empieza por la S", answer: "Simon", definition: "Comparte nombre con una famosa marca de mecanismos eléctricos, pero este es corredor profesional y también hace cafés.", aliases: ["simon", "simón", "saimon", "symon", "simo"] },
+        { letter: "T", type: "starts", rule: "Empieza por la T", answer: "Tortilla", definition: "Manjar que funciona como moneda oficial en los cumpleaños y apuestas de Fridama.", aliases: ["tortilla", "tortillas", "tortilla de patata", "tortilla de patatas"] },
+        { letter: "U", type: "starts", rule: "Empieza por la U", answer: "Urgencia", definition: "Lo más probable es que surja un viernes a las 15h.", aliases: ["urgencia", "urgencias", "urgente"] },
+        { letter: "V", type: "starts", rule: "Empieza por la V", answer: "Vacaciones", definition: "Lo que me voy a ganar con mi jersey PasaFridama si se hace justicia hoy.", aliases: ["vacaciones", "vacacion", "vacación"] },
+        { letter: "W", type: "starts", rule: "Empieza por la W", answer: "Whisky", definition: "Bebida espirituosa que puede ser el plan B en cuanto se termina el tequila.", aliases: ["whisky", "whiskey", "guisqui", "güisqui", "wiski", "wisky", "guisky", "guiski", "viski", "bisky", "whiskies"] },
+        { letter: "X", type: "contains", rule: "Contiene la X", answer: "Petrix", definition: "Nombre artístico de nuestro compañero compositor.", aliases: ["petrix", "petris", "pedrix", "pedris", "petriks", "petric", "petri", "betrix", "petricks", "petriz"] },
+        { letter: "Y", type: "contains", rule: "Contiene la Y", answer: "Spotify", definition: "Aplicación que nos facilita el buen ambiente en la oficina.", aliases: ["spotify", "espotifai", "espotify", "spotifai", "espotifi", "spotifi", "espotifay", "spotifay", "spoti"] },
+        { letter: "Z", type: "starts", rule: "Empieza por la Z", answer: "Zara", definition: "Principal cadena de nuestro gran cliente; si sus tiendas brillan y están a la temperatura perfecta, ya sabes quién pasó por allí.", aliases: ["zara", "sara", "tiendas zara"] }
       ];
+
+      const SHARE_URL = "https://diegobp33.github.io/pasafridama/";
+      const KEY_RANKING = "pasafridama_qr_ranking_v3";
+      const KEY_SETTINGS = "pasafridama_qr_settings_v3";
 
       /* =======================================================================
          2. ALMACENAMIENTO SEGURO (localStorage CON RESPALDO EN MEMORIA)
@@ -1501,42 +1639,35 @@
         memoryStore[key] = val;
         try {
           window.localStorage.setItem(key, val);
-        } catch (e) {
-          // Respaldo en memoria activo
-        }
+        } catch (e) {}
       }
       function safeRemove(key) {
         delete memoryStore[key];
         try {
           window.localStorage.removeItem(key);
-        } catch (e) {
-          // Respaldo en memoria activo
-        }
+        } catch (e) {}
       }
-
-      const KEY_RANKING = "pasafridama_ranking_v2";
-      const KEY_SETTINGS = "pasafridama_settings_v2";
-      const KEY_LOGO = "pasafridama_custom_logo_v2";
 
       /* =======================================================================
          3. ESTADO GLOBAL DE LA APLICACIÓN
          ======================================================================= */
       const state = {
         playerName: "",
-        statuses: [], // "pending" | "skipped" | "correct" | "wrong"
-        history: [],  // pila para deshacer { index, prevStatus, prevRound }
+        statuses: [],       // "pending" | "skipped" | "correct" | "wrong"
+        givenAnswers: [],   // respuesta dada por el jugador para cada letra
         currentIndex: 0,
         round: 1,
         gameActive: false,
         elapsedSec: 0,
         timerId: null,
-        peekVisible: false,
+        advanceTimer: null,
+        lastResult: null,   // objeto de la última partida terminada (para compartir)
 
         // Ajustes
         ttsEnabled: true,
-        micEnabled: true,
-        handsFree: false,
+        handsFree: false,   // Desactivado por defecto para evitar disparos por ruido
         sfxEnabled: true,
+        speechRate: 1.08,
         selectedVoiceURI: "",
 
         // Motor de voz
@@ -1576,27 +1707,29 @@
         centerRule: $("center-rule"),
         centerLetter: $("center-letter"),
         centerRound: $("center-round"),
+        clueBadge: $("clue-badge"),
         clueText: $("clue-text"),
-        answerPeek: $("answer-peek"),
         voiceStatus: $("voice-status"),
         voiceStatusText: $("voice-status-text"),
 
         btnMic: $("btn-mic"),
-        btnHit: $("btn-hit"),
+        typedForm: $("typed-form"),
+        typedInput: $("typed-input"),
         btnSkip: $("btn-skip"),
-        btnMiss: $("btn-miss"),
         btnRepeat: $("btn-repeat"),
-        btnPeek: $("btn-peek"),
-        btnUndo: $("btn-undo"),
 
-        endRankBadge: $("end-rank-badge"),
-        endPlayerTitle: $("end-player-title"),
+        endPlayerName: $("end-player-name"),
+        endRankTitle: $("end-rank-title"),
         endHits: $("end-hits"),
         endMisses: $("end-misses"),
         endTime: $("end-time"),
-        reviewList: $("review-list"),
+        endLetterGrid: $("end-letter-grid"),
+        endFinishTime: $("end-finish-time"),
+        endVerifyCode: $("end-verify-code"),
+        solutionsList: $("solutions-list"),
 
         modalSettings: $("modal-settings"),
+        modalSolutions: $("modal-solutions"),
         modalRanking: $("modal-ranking"),
         modalConfirm: $("modal-confirm"),
         confirmTitle: $("confirm-title"),
@@ -1605,14 +1738,14 @@
         btnConfirmCancel: $("btn-confirm-cancel"),
 
         optTts: $("opt-tts"),
-        optMic: $("opt-mic"),
         optHandsfree: $("opt-handsfree"),
         optSfx: $("opt-sfx"),
+        optRate: $("opt-rate"),
+        optRateVal: $("opt-rate-val"),
         optVoiceSelect: $("opt-voice-select"),
-        optLogoFile: $("opt-logo-file"),
-        diagTts: $("diag-tts"),
-        diagStt: $("diag-stt"),
         diagVoices: $("diag-voices"),
+        diagSelected: $("diag-selected"),
+        diagStt: $("diag-stt"),
         diagLast: $("diag-last"),
         rankingList: $("ranking-list"),
         toast: $("toast"),
@@ -1620,7 +1753,7 @@
       };
 
       /* =======================================================================
-         5. AMBIENTE VISUAL (GUIRNALDA + NIEVE) Y LOGOTIPO OFICIAL FRIDAMA
+         5. AMBIENTE VISUAL Y LOGOTIPO OFICIAL FRIDAMA
          ======================================================================= */
       function initDecorations() {
         const ledStrip = $("led-strip");
@@ -1645,9 +1778,9 @@
       }
 
       /**
-       * Genera el logotipo SVG oficial de PASAFRIDAMA:
-       * - "PASA" en bold italic índigo con gorrito navideño azul/blanco
-       * - 3 ondas fluidas horizontales en S (cian #00AEEF, azul medio #0072BC, índigo #26328A)
+       * Logotipo SVG fiel de PASAFRIDAMA:
+       * - "PASA" en índigo bold italic con gorrito navideño azul y blanco sobre la P
+       * - 3 ondas horizontales fluidas en S (#00AEEF, #0072BC, #26328A)
        * - "FRI" (#26328A) + "DAMA" (#00AEEF) en bold italic sin subrayado
        */
       function getPasaFridamaSVG(compact) {
@@ -1667,10 +1800,9 @@
           `;
         }
 
-        // Versión protagonista grande a todo lo ancho para pantalla de inicio
         return `
           <svg class="brand-lockup-svg" viewBox="0 0 620 116" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PASAFRIDAMA">
-            <!-- Gorrito navideño corporativo sobre la P -->
+            <!-- Gorrito navideño minimalista en azul y blanco sobre la P -->
             <g transform="translate(10, 4) rotate(-10)">
               <path d="M4 26 C10 8, 25 1, 41 9 C33 13, 30 19, 34 25 Z" fill="#0072BC" stroke="#26328A" stroke-width="2" stroke-linejoin="round"/>
               <rect x="2" y="22" width="33" height="8" rx="4" fill="#FFFFFF" stroke="#C5E2FA" stroke-width="1.6"/>
@@ -1687,7 +1819,7 @@
               <path d="M0 60 C9 42, 25 40, 44 50 C59 58, 72 58, 85 43 C78 61, 62 68, 44 59 C26 52, 12 53, 0 60 Z" fill="#26328A"/>
             </g>
 
-            <!-- FRIDAMA (FRI índigo + DAMA cian, bold italic, sin subrayado) -->
+            <!-- FRIDAMA (FRI índigo + DAMA cian, sin subrayado) -->
             <text x="296" y="94" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="66" font-weight="900" font-style="italic" letter-spacing="-2.4">
               <tspan fill="#26328A">FRI</tspan><tspan fill="#00AEEF">DAMA</tspan>
             </text>
@@ -1696,29 +1828,19 @@
       }
 
       function renderBrandLogos() {
+        dom.brandLockup.innerHTML = getPasaFridamaSVG(false);
         dom.hudLogoMini.innerHTML = getPasaFridamaSVG(true);
-        const customLogo = safeGet(KEY_LOGO, "");
-        if (customLogo) {
-          dom.brandLockup.innerHTML = `
-            <div class="brand-lockup-custom">
-              <span class="pasa-custom-word">PASA</span>
-              <img src="${customLogo}" alt="FRIDAMA" class="fridama-custom-img" />
-            </div>
-          `;
-        } else {
-          dom.brandLockup.innerHTML = getPasaFridamaSVG(false);
-        }
       }
 
       /* =======================================================================
-         6. UTILIDADES (TOAST, MODALES, FORMATO DE TIEMPO, NORMALIZACIÓN)
+         6. UTILIDADES GENERALES (TOAST, MODALES, TIEMPO, ESCAPE HTML)
          ======================================================================= */
       let toastTimer = null;
       function showToast(msg) {
         dom.toast.textContent = msg;
         dom.toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => dom.toast.classList.remove("show"), 2400);
+        toastTimer = setTimeout(() => dom.toast.classList.remove("show"), 2600);
       }
 
       function formatTime(totalSec) {
@@ -1727,29 +1849,16 @@
         return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
       }
 
-      function normalizeText(str) {
+      function escapeHtml(str) {
         return String(str || "")
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .replace(/[^a-z0-9ñ\s]/g, " ")
-          .replace(/\s+/g, " ")
-          .trim();
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
 
-      function stripFillers(str) {
-        return normalizeText(str)
-          .replace(/^(es|son|el|la|los|las|un|una|unos|unas|respuesta|creo que es|yo digo|digo|seria)\s+/g, "")
-          .replace(/^(es|el|la|un|una)\s+/g, "")
-          .trim();
-      }
-
-      function openModal(id) {
-        $(id).classList.add("open");
-      }
-      function closeModal(id) {
-        $(id).classList.remove("open");
-      }
+      function openModal(id) { $(id).classList.add("open"); }
+      function closeModal(id) { $(id).classList.remove("open"); }
 
       let confirmCallback = null;
       function askConfirm(title, message, onConfirm) {
@@ -1760,7 +1869,7 @@
       }
 
       /* =======================================================================
-         7. EFECTOS DE SONIDO SINTETIZADOS (AudioContext CON try/catch)
+         7. EFECTOS DE SONIDO SUAVES (WEB AUDIO API)
          ======================================================================= */
       function unlockAudio() {
         try {
@@ -1768,9 +1877,7 @@
           if (!AudioCtx) return;
           if (!state.audioCtx) state.audioCtx = new AudioCtx();
           if (state.audioCtx.state === "suspended") state.audioCtx.resume();
-        } catch (e) {
-          // Ignorar si está bloqueado
-        }
+        } catch (e) {}
       }
 
       function playSfx(type) {
@@ -1789,20 +1896,20 @@
             osc.type = "sine";
             osc.frequency.setValueAtTime(523.25, now);
             osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
-            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.setValueAtTime(0.13, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
             osc.start(now);
             osc.stop(now + 0.23);
           } else if (type === "miss") {
-            osc.type = "sawtooth";
-            osc.frequency.setValueAtTime(220, now);
-            osc.frequency.exponentialRampToValueAtTime(140, now + 0.2);
-            gain.gain.setValueAtTime(0.1, now);
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(240, now);
+            osc.frequency.exponentialRampToValueAtTime(145, now + 0.2);
+            gain.gain.setValueAtTime(0.12, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
             osc.start(now);
             osc.stop(now + 0.25);
           } else if (type === "skip") {
-            osc.type = "triangle";
+            osc.type = "sine";
             osc.frequency.setValueAtTime(392, now);
             osc.frequency.setValueAtTime(440, now + 0.08);
             gain.gain.setValueAtTime(0.1, now);
@@ -1810,21 +1917,61 @@
             osc.start(now);
             osc.stop(now + 0.19);
           }
-        } catch (e) {
-          // Silencioso en caso de restricción
-        }
+        } catch (e) {}
       }
 
       /* =======================================================================
-         8. MOTOR DE VOZ BLINDADO (LECTURA + RECONOCIMIENTO)
+         8. LECTURA EN VOZ ALTA FLUIDA (SELECCIÓN INTELIGENTE + PREPROCESAMIENTO)
          ======================================================================= */
+      function scoreSpanishVoice(voice) {
+        const lang = (voice.lang || "").toLowerCase();
+        if (!lang.startsWith("es")) return -1;
+
+        let score = 10;
+        if (lang === "es-es" || lang === "es_es") score += 40;
+        else score += 15;
+
+        const name = (voice.name || "").toLowerCase();
+        const highPriority = ["google español", "natural", "online", "enhanced", "mejorada", "premium"];
+        const goodNames = ["mónica", "monica", "marisol", "lucia", "lucía", "elena", "helena", "paulina"];
+
+        highPriority.forEach((kw) => {
+          if (name.includes(kw)) score += 35;
+        });
+        goodNames.forEach((kw) => {
+          if (name.includes(kw)) score += 25;
+        });
+
+        if (voice.localService === false) score += 10; // Suele indicar voz neuronal en la nube
+        return score;
+      }
+
+      function pickBestVoice() {
+        if (!state.voices.length) return null;
+        if (state.selectedVoiceURI) {
+          const exact = state.voices.find((v) => v.voiceURI === state.selectedVoiceURI);
+          if (exact) return exact;
+        }
+        let best = null;
+        let bestScore = -1;
+        state.voices.forEach((v) => {
+          const sc = scoreSpanishVoice(v);
+          if (sc > bestScore) {
+            bestScore = sc;
+            best = v;
+          }
+        });
+        return best || state.voices[0] || null;
+      }
+
       function updateDiagnostics(lastMsg) {
         if (lastMsg) state.lastDiag = lastMsg;
         const esVoices = state.voices.filter((v) => (v.lang || "").toLowerCase().startsWith("es"));
-        dom.diagTts.textContent = "Lectura (SpeechSynthesis): " + (state.ttsSupported ? "Disponible ✓" : "No disponible ✕");
-        dom.diagStt.textContent = "Micrófono (SpeechRecognition): " + (state.sttSupported ? "Disponible ✓" : "No disponible ✕");
-        dom.diagVoices.textContent = "Voces en español detectadas: " + esVoices.length + " (Total: " + state.voices.length + ")";
-        dom.diagLast.textContent = "Último estado: " + state.lastDiag;
+        const chosen = pickBestVoice();
+        dom.diagVoices.textContent = `Voces en español detectadas: ${esVoices.length} (Total: ${state.voices.length})`;
+        dom.diagSelected.textContent = `Voz seleccionada: ${chosen ? `${chosen.name} (${chosen.lang})` : "Ninguna"}`;
+        dom.diagStt.textContent = `Micrófono (SpeechRecognition): ${state.sttSupported ? "Disponible ✓" : "No disponible (usa texto)"}`;
+        dom.diagLast.textContent = `Último estado: ${state.lastDiag}`;
       }
 
       function loadVoices() {
@@ -1838,40 +1985,47 @@
           const list = window.speechSynthesis.getVoices() || [];
           state.voices = list;
 
-          // Rellenar selector priorizando español
-          const esVoices = list.filter((v) => (v.lang || "").toLowerCase().startsWith("es"));
-          const otherVoices = list.filter((v) => !(v.lang || "").toLowerCase().startsWith("es"));
-          const sorted = [...esVoices, ...otherVoices];
+          // Ordenar voces en español por puntuación de calidad
+          const esVoices = list
+            .filter((v) => (v.lang || "").toLowerCase().startsWith("es"))
+            .sort((a, b) => scoreSpanishVoice(b) - scoreSpanishVoice(a));
 
           const prevVal = state.selectedVoiceURI || dom.optVoiceSelect.value;
-          dom.optVoiceSelect.innerHTML = '<option value="">Automática (es-ES)</option>';
-          sorted.forEach((v) => {
+          dom.optVoiceSelect.innerHTML = '<option value="">Automática (mejor voz en español)</option>';
+
+          esVoices.forEach((v) => {
             const opt = document.createElement("option");
+            const isRecommended = scoreSpanishVoice(v) >= 65;
             opt.value = v.voiceURI;
-            opt.textContent = `${v.name} (${v.lang})`;
+            opt.textContent = `${isRecommended ? "⭐ " : ""}${v.name} (${v.lang})`;
             dom.optVoiceSelect.appendChild(opt);
           });
-          if (prevVal) dom.optVoiceSelect.value = prevVal;
 
+          if (prevVal) dom.optVoiceSelect.value = prevVal;
           updateDiagnostics();
         } catch (e) {
           state.ttsSupported = false;
-          updateDiagnostics("Error cargando voces: " + e.message);
+          updateDiagnostics("Error cargando voces");
         }
       }
 
-      function pickVoice() {
-        if (!state.voices.length) return null;
-        if (state.selectedVoiceURI) {
-          const exact = state.voices.find((v) => v.voiceURI === state.selectedVoiceURI);
-          if (exact) return exact;
-        }
-        return (
-          state.voices.find((v) => (v.lang || "").toLowerCase() === "es-es") ||
-          state.voices.find((v) => (v.lang || "").toLowerCase().startsWith("es")) ||
-          state.voices[0] ||
-          null
-        );
+      /**
+       * Preprocesa la pista SOLO para lectura fluida sin alterar el texto en pantalla.
+       */
+      function buildSpokenClue(item) {
+        const spokenLetter = item.letter === "Ñ" ? "eñe" : item.letter;
+        const prefix = item.type === "contains"
+          ? `Contiene la ${spokenLetter}. `
+          : `Con la ${spokenLetter}. `;
+
+        const cleanDef = item.definition
+          .replace(/\.{3}/g, ", ")
+          .replace(/\(Dos palabras\)/gi, "Dos palabras. ")
+          .replace(/\b15h\b/gi, "quince horas")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        return prefix + cleanDef;
       }
 
       function stopSpeech() {
@@ -1893,21 +2047,21 @@
           return;
         }
 
-        // Pausa de 100ms tras cancel() para evitar bug en Chrome Android / Safari iOS
+        // Pausa de 120ms tras cancel() para blindar Chrome Android / Safari iOS
         state.speakTimer = setTimeout(() => {
           try {
             const utter = new SpeechSynthesisUtterance(text);
             state.currentUtterance = utter; // Evita garbage collection prematuro
             utter.lang = "es-ES";
-            utter.rate = 1.0;
+            utter.rate = state.speechRate;
             utter.pitch = 1.0;
 
-            const chosen = pickVoice();
+            const chosen = pickBestVoice();
             if (chosen) utter.voice = chosen;
 
             utter.onstart = () => {
               state.isSpeaking = true;
-              updateDiagnostics("Leyendo en voz alta...");
+              updateDiagnostics("Leyendo pregunta...");
             };
             utter.onend = () => {
               state.isSpeaking = false;
@@ -1916,17 +2070,177 @@
             };
             utter.onerror = (ev) => {
               state.isSpeaking = false;
-              updateDiagnostics("Error lectura: " + (ev.error || "desconocido"));
+              updateDiagnostics("Error lectura: " + (ev.error || "interrumpida"));
               if (onEndCallback) onEndCallback();
             };
 
             window.speechSynthesis.speak(utter);
           } catch (e) {
             state.isSpeaking = false;
-            updateDiagnostics("Excepción lectura: " + e.message);
+            updateDiagnostics("Excepción lectura");
             if (onEndCallback) onEndCallback();
           }
-        }, 100);
+        }, 120);
+      }
+
+      /* =======================================================================
+         9. MOTOR DE VALIDACIÓN INTELIGENTE (FONÉTICA ESPAÑOLA + LEVENSHTEIN)
+         ======================================================================= */
+      function normalizeBasic(str) {
+        return String(str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9ñ\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function stripSpokenPrefixes(str) {
+        let s = normalizeBasic(str);
+        const prefixes = [
+          "la respuesta es ", "creo que es ", "yo digo ", "respuesta ",
+          "es una ", "es un ", "es el ", "es la ", "pues ", "digo ", "es ",
+          "los ", "las ", "una ", "uno ", "el ", "la ", "un "
+        ];
+        let changed = true;
+        while (changed) {
+          changed = false;
+          for (const p of prefixes) {
+            if (s.startsWith(p)) {
+              s = s.slice(p.length).trim();
+              changed = true;
+              break;
+            }
+          }
+        }
+        return s;
+      }
+
+      /**
+       * Esqueleto fonético del español:
+       * - Quita h (respetando ch)
+       * - v->b, z->s, c(e/i)->s, qu/c(a/o/u)/k->k, ll/y->i, g(e/i)->j, w->u
+       * - Colapsa letras repetidas
+       */
+      function spanishPhonetic(str) {
+        let s = normalizeBasic(str);
+        if (!s) return "";
+        s = s.replace(/ch/g, "XCHX");
+        s = s.replace(/h/g, "");
+        s = s.replace(/XCHX/g, "ch");
+        s = s.replace(/qu(?=[ei])/g, "k");
+        s = s.replace(/c(?=[ei])/g, "s");
+        s = s.replace(/c/g, "k");
+        s = s.replace(/z/g, "s");
+        s = s.replace(/v/g, "b");
+        s = s.replace(/ll/g, "i");
+        s = s.replace(/y/g, "i");
+        s = s.replace(/g(?=[ei])/g, "j");
+        s = s.replace(/w/g, "u");
+        s = s.replace(/(.)\1+/g, "$1");
+        return s.trim();
+      }
+
+      function levenshtein(a, b) {
+        const m = a.length;
+        const n = b.length;
+        if (m === 0) return n;
+        if (n === 0) return m;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(
+              dp[i - 1][j] + 1,
+              dp[i][j - 1] + 1,
+              dp[i - 1][j - 1] + cost
+            );
+          }
+        }
+        return dp[m][n];
+      }
+
+      function isFuzzyMatch(candidatePh, targetPh) {
+        if (!candidatePh || !targetPh) return false;
+        if (candidatePh === targetPh) return true;
+
+        const len = targetPh.length;
+        if (len <= 4) {
+          // Palabras cortas: solo coincidencia exacta o fonética exacta
+          return false;
+        }
+        const dist = levenshtein(candidatePh, targetPh);
+        if (len <= 7) {
+          return dist <= 1;
+        }
+        const maxLen = Math.max(candidatePh.length, len);
+        const similarity = 1 - dist / maxLen;
+        return dist <= 2 || similarity >= 0.78;
+      }
+
+      const SKIP_COMMANDS = ["pasapalabra", "pasa palabra", "paso palabra", "paso", "siguiente", "saltar", "pasa"];
+
+      function checkSkipCommand(alternatives) {
+        for (const raw of alternatives) {
+          const norm = normalizeBasic(raw);
+          const clean = stripSpokenPrefixes(raw);
+          if (SKIP_COMMANDS.includes(norm) || SKIP_COMMANDS.includes(clean)) {
+            return true;
+          }
+          if (norm.includes("pasapalabra") || norm.includes("pasa palabra") || norm.includes("paso palabra")) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      /**
+       * Evalúa una lista de alternativas (voz o texto escrito) contra el ítem actual.
+       * Devuelve: "skip" | "correct" | "wrong"
+       */
+      function validateAnswer(alternatives, item) {
+        if (checkSkipCommand(alternatives)) return "skip";
+
+        const targetsRaw = [item.answer, ...(item.aliases || [])];
+        const targetsNorm = targetsRaw.map(normalizeBasic).filter(Boolean);
+        const targetsPhon = targetsRaw.map(spanishPhonetic).filter(Boolean);
+
+        for (const raw of alternatives) {
+          const normFull = normalizeBasic(raw);
+          const stripped = stripSpokenPrefixes(raw);
+          if (!stripped) continue;
+
+          // Construir sub-candidatos (frase completa, sin prefijos, palabras sueltas y bigramas)
+          const words = stripped.split(" ").filter(Boolean);
+          const candidates = new Set([normFull, stripped]);
+          if (words.length <= 5) {
+            words.forEach((w) => candidates.add(w));
+            for (let i = 0; i < words.length - 1; i++) {
+              candidates.add(words[i] + " " + words[i + 1]);
+            }
+          }
+
+          for (const cand of candidates) {
+            if (targetsNorm.includes(cand)) return "correct";
+            const candPh = spanishPhonetic(cand);
+            for (const tPh of targetsPhon) {
+              if (isFuzzyMatch(candPh, tPh)) return "correct";
+            }
+          }
+        }
+
+        return "wrong";
+      }
+
+      /* =======================================================================
+         10. RECONOCIMIENTO DE VOZ (SpeechRecognition MEJORADO)
+         ======================================================================= */
+      function setVoiceStatus(cls, text) {
+        dom.voiceStatus.className = "voice-status" + (cls ? " " + cls : "");
+        dom.voiceStatusText.textContent = text;
       }
 
       function initSpeechRecognition() {
@@ -1941,29 +2255,48 @@
           const rec = new SR();
           rec.lang = "es-ES";
           rec.continuous = false;
-          rec.interimResults = false;
-          rec.maxAlternatives = 3;
+          rec.interimResults = true;
+          rec.maxAlternatives = 8;
 
           rec.onstart = () => {
             state.isListening = true;
             dom.btnMic.classList.add("listening");
             dom.btnMic.textContent = "⏹ Escuchando... (Pulsa para parar)";
-            setVoiceStatus("listening", "Escuchando tu respuesta...");
-            updateDiagnostics("Micrófono activo");
+            setVoiceStatus("listening", "Escuchando...");
+            updateDiagnostics("Micrófono escuchando");
           };
 
           rec.onresult = (event) => {
+            if (!state.gameActive) return;
+            const res = event.results[event.results.length - 1];
+            if (!res) return;
+
+            if (!res.isFinal) {
+              const interimText = (res[0] && res[0].transcript) ? res[0].transcript.trim() : "";
+              if (interimText) {
+                setVoiceStatus("listening", `Oyendo: "${interimText}"`);
+              }
+              return;
+            }
+
+            // Resultado final: recoger hasta 8 alternativas
             stopListening();
             const alternatives = [];
-            try {
-              const res = event.results[0];
-              for (let i = 0; i < res.length; i++) {
-                alternatives.push(res[i].transcript);
-              }
-            } catch (e) {}
-            const heard = alternatives[0] || "";
-            updateDiagnostics('Reconocido: "' + heard + '"');
-            evaluateVoiceAlternatives(alternatives);
+            for (let i = 0; i < res.length; i++) {
+              const t = (res[i].transcript || "").trim();
+              if (t) alternatives.push(t);
+            }
+
+            const primary = alternatives[0] || "";
+            updateDiagnostics(`Oído: "${primary}" (${alternatives.length} alt.)`);
+
+            // Ignorar capturas accidentales de menos de 2 caracteres sin penalizar
+            if (normalizeBasic(primary).length < 2) {
+              setVoiceStatus("", "No te he entendido bien, repite o escríbelo.");
+              return;
+            }
+
+            handlePlayerSubmission(alternatives, primary);
           };
 
           rec.onerror = (event) => {
@@ -1971,11 +2304,11 @@
             const err = event.error || "error";
             updateDiagnostics("Error micro: " + err);
             if (err === "not-allowed" || err === "service-not-allowed") {
-              setVoiceStatus("feedback-err", "Permiso de micrófono denegado. Usa los botones manuales.");
+              setVoiceStatus("feedback-err", "Permiso de micrófono denegado. Puedes responder escribiendo.");
             } else if (err === "no-speech") {
-              setVoiceStatus("", "No se escuchó nada. Pulsa el micrófono o usa los botones.");
-            } else {
-              setVoiceStatus("", "Micrófono detenido (" + err + ").");
+              setVoiceStatus("", "No te he entendido bien, repite o escríbelo.");
+            } else if (err !== "aborted") {
+              setVoiceStatus("", "Micrófono detenido. Repite o escribe tu respuesta.");
             }
           };
 
@@ -1983,7 +2316,7 @@
             if (state.isListening) {
               state.isListening = false;
               dom.btnMic.classList.remove("listening");
-              dom.btnMic.textContent = "🎤 Responder con Voz";
+              dom.btnMic.textContent = "🎙️ Pulsar para hablar";
             }
           };
 
@@ -1991,80 +2324,47 @@
           updateDiagnostics();
         } catch (e) {
           state.sttSupported = false;
-          updateDiagnostics("Error init micro: " + e.message);
+          updateDiagnostics("Error inicializando micrófono");
         }
       }
 
       function startListening() {
-        if (!state.gameActive || !state.micEnabled || !state.sttSupported || !state.recognition) {
-          showToast("Micrófono no disponible; usa los botones manuales");
+        if (!state.gameActive) return;
+        if (!state.sttSupported || !state.recognition) {
+          showToast("Micrófono no disponible; escribe tu respuesta abajo");
+          dom.typedInput.focus();
           return;
         }
+        // Detener inmediatamente la lectura si el usuario pulsa el micrófono
         stopSpeech();
         if (state.isListening) {
           stopListening();
+          setVoiceStatus("", "Pulsa para hablar o escribe tu respuesta");
           return;
         }
         try {
           state.recognition.start();
         } catch (e) {
-          updateDiagnostics("No se pudo iniciar micro: " + e.message);
+          updateDiagnostics("No se pudo abrir micro");
         }
       }
 
       function stopListening() {
         state.isListening = false;
         dom.btnMic.classList.remove("listening");
-        dom.btnMic.textContent = "🎤 Responder con Voz";
+        dom.btnMic.textContent = "🎙️ Pulsar para hablar";
         try {
           if (state.recognition) state.recognition.abort();
         } catch (e) {}
       }
 
-      function setVoiceStatus(cls, text) {
-        dom.voiceStatus.className = "voice-status" + (cls ? " " + cls : "");
-        dom.voiceStatusText.textContent = text;
-      }
-
-      function evaluateVoiceAlternatives(alternatives) {
-        if (!state.gameActive) return;
-        const item = ROSCO_DATA[state.currentIndex];
-        const validTargets = [item.answer, ...(item.aliases || [])].map(normalizeText);
-
-        for (const raw of alternatives) {
-          const clean = stripFillers(raw);
-          const fullNorm = normalizeText(raw);
-
-          if (fullNorm.includes("pasapalabra") || clean === "paso" || fullNorm === "pasar") {
-            setVoiceStatus("feedback-skip", `Dijiste "${raw}" → Pasapalabra`);
-            markCurrent("skipped");
-            return;
-          }
-
-          for (const target of validTargets) {
-            if (clean === target || fullNorm === target || fullNorm.includes(target)) {
-              setVoiceStatus("feedback-ok", `✓ "${raw}" — ¡Correcto!`);
-              markCurrent("correct");
-              return;
-            }
-          }
-        }
-
-        const primary = alternatives[0] || "(sin texto)";
-        setVoiceStatus("feedback-err", `✕ "${primary}" — Era ${item.answer}`);
-        markCurrent("wrong");
-      }
-
       /* =======================================================================
-         9. ROSCO CIRCULAR Y LÓGICA DE PARTIDA
+         11. ROSCO CIRCULAR Y FLUJO DE COMPETICIÓN
          ======================================================================= */
       function buildRoscoDOM() {
-        // Eliminar nodos de letras previos conservando .rosco-center
-        const oldNodes = dom.roscoStage.querySelectorAll(".rosco-letter");
-        oldNodes.forEach((n) => n.remove());
-
+        dom.roscoStage.querySelectorAll(".rosco-letter").forEach((n) => n.remove());
         const total = ROSCO_DATA.length;
-        const radiusPct = 44.5; // % desde el centro
+        const radiusPct = 44.5;
 
         ROSCO_DATA.forEach((item, idx) => {
           const angle = (idx / total) * 2 * Math.PI - Math.PI / 2;
@@ -2101,10 +2401,8 @@
             node.classList.add("active");
           }
         });
-
         dom.hudHits.textContent = "✓ " + hits;
         dom.hudMisses.textContent = "✕ " + misses;
-        dom.btnUndo.disabled = state.history.length === 0;
       }
 
       function showCurrentQuestion(shouldSpeak) {
@@ -2112,27 +2410,27 @@
         dom.centerRule.textContent = item.rule.toUpperCase();
         dom.centerLetter.textContent = item.letter;
         dom.centerRound.textContent = `Vuelta ${state.round} · ${state.currentIndex + 1}/27`;
+        dom.clueBadge.textContent = item.rule;
         dom.clueText.textContent = item.definition;
-        dom.answerPeek.textContent = "Respuesta: " + item.answer;
-        dom.answerPeek.classList.toggle("visible", state.peekVisible);
-
+        dom.typedInput.value = "";
         updateRoscoVisuals();
 
         if (shouldSpeak && state.ttsEnabled) {
-          const textToRead = `${item.rule}. ${item.definition}`;
-          speakText(textToRead, () => {
-            if (state.gameActive && state.handsFree && state.micEnabled && state.sttSupported) {
+          const spoken = buildSpokenClue(item);
+          speakText(spoken, () => {
+            // Pausa anti-eco de 450ms antes de abrir micro en modo manos libres
+            if (state.gameActive && state.handsFree && state.sttSupported) {
               state.handsFreeTimer = setTimeout(() => {
                 if (state.gameActive && !state.isSpeaking && !state.isListening) {
                   startListening();
                 }
-              }, 350);
+              }, 450);
             }
           });
-        } else if (shouldSpeak && !state.ttsEnabled && state.handsFree && state.micEnabled && state.sttSupported) {
+        } else if (shouldSpeak && !state.ttsEnabled && state.handsFree && state.sttSupported) {
           state.handsFreeTimer = setTimeout(() => {
             if (state.gameActive && !state.isListening) startListening();
-          }, 350);
+          }, 450);
         }
       }
 
@@ -2141,50 +2439,59 @@
         for (let step = 1; step <= total; step++) {
           const candidate = (fromIdx + step) % total;
           if (state.statuses[candidate] === "pending" || state.statuses[candidate] === "skipped") {
-            const wrapped = candidate <= fromIdx;
-            return { index: candidate, wrapped };
+            return { index: candidate, wrapped: candidate <= fromIdx };
           }
         }
         return null;
       }
 
-      function markCurrent(result) {
+      function handlePlayerSubmission(alternatives, displayRaw) {
         if (!state.gameActive) return;
+        clearTimeout(state.advanceTimer);
         stopSpeech();
         stopListening();
 
-        state.history.push({
-          index: state.currentIndex,
-          prevStatus: state.statuses[state.currentIndex],
-          prevRound: state.round
-        });
+        const item = ROSCO_DATA[state.currentIndex];
+        const verdict = validateAnswer(alternatives, item);
 
-        state.statuses[state.currentIndex] = result;
-        if (result === "correct") playSfx("hit");
-        else if (result === "wrong") playSfx("miss");
-        else playSfx("skip");
-
-        const next = findNextUnresolved(state.currentIndex);
-        if (!next) {
-          finishGame();
+        if (verdict === "skip") {
+          state.statuses[state.currentIndex] = "skipped";
+          playSfx("skip");
+          setVoiceStatus("feedback-skip", "⏭️ Pasapalabra");
+          advanceToNext(550);
           return;
         }
 
-        if (next.wrapped) state.round++;
-        state.currentIndex = next.index;
-        showCurrentQuestion(true);
+        state.givenAnswers[state.currentIndex] = displayRaw;
+
+        if (verdict === "correct") {
+          state.statuses[state.currentIndex] = "correct";
+          playSfx("hit");
+          setVoiceStatus("feedback-ok", "✅ ¡Correcto!");
+        } else {
+          // Sin desvelar la solución hasta acabar el rosco
+          state.statuses[state.currentIndex] = "wrong";
+          playSfx("miss");
+          setVoiceStatus("feedback-err", `❌ Fallo · Dijiste «${displayRaw}»`);
+        }
+
+        updateRoscoVisuals();
+        advanceToNext(850);
       }
 
-      function undoLastMove() {
-        if (!state.gameActive || state.history.length === 0) return;
-        stopSpeech();
-        stopListening();
-        const last = state.history.pop();
-        state.statuses[last.index] = last.prevStatus;
-        state.currentIndex = last.index;
-        state.round = last.prevRound;
-        setVoiceStatus("", "Movimiento anterior deshecho.");
-        showCurrentQuestion(false);
+      function advanceToNext(delayMs) {
+        const next = findNextUnresolved(state.currentIndex);
+        if (!next) {
+          state.advanceTimer = setTimeout(finishGame, 650);
+          return;
+        }
+        state.advanceTimer = setTimeout(() => {
+          if (!state.gameActive) return;
+          if (next.wrapped) state.round++;
+          state.currentIndex = next.index;
+          setVoiceStatus("", "Pulsa para hablar o escribe tu respuesta");
+          showCurrentQuestion(true);
+        }, delayMs);
       }
 
       function switchScreen(screenId) {
@@ -2197,14 +2504,14 @@
       function startGame() {
         const name = dom.playerNameInput.value.trim();
         if (!name) {
-          dom.nameError.textContent = "Escribe tu nombre antes de empezar el rosco.";
+          dom.nameError.textContent = "Escribe tu nombre antes de empezar.";
           dom.playerNameInput.focus();
           return;
         }
         dom.nameError.textContent = "";
 
+        // Desbloquear audio y síntesis de voz en el toque directo
         unlockAudio();
-        // Desbloqueo silencioso de speechSynthesis en iOS/Android
         try {
           if (state.ttsSupported && window.speechSynthesis) {
             window.speechSynthesis.cancel();
@@ -2213,17 +2520,15 @@
 
         state.playerName = name;
         state.statuses = ROSCO_DATA.map(() => "pending");
-        state.history = [];
+        state.givenAnswers = ROSCO_DATA.map(() => "");
         state.currentIndex = 0;
         state.round = 1;
         state.elapsedSec = 0;
         state.gameActive = true;
-        state.peekVisible = false;
-        dom.btnPeek.classList.remove("active-toggle");
 
         dom.hudPlayer.textContent = state.playerName;
         dom.hudTimer.textContent = "00:00";
-        setVoiceStatus("", "Pulsa el micrófono o usa los botones");
+        setVoiceStatus("", "Pulsa para hablar o escribe tu respuesta");
 
         clearInterval(state.timerId);
         state.timerId = setInterval(() => {
@@ -2236,45 +2541,97 @@
         showCurrentQuestion(true);
       }
 
+      /* =======================================================================
+         12. TARJETA OFICIAL DE RESULTADO, CÓDIGO DE VERIFICACIÓN Y COMPARTIR
+         ======================================================================= */
+      function getRankBadge(hits) {
+        if (hits >= 25) return "🏆 Leyenda de Fridama";
+        if (hits >= 20) return "⚡ Jefe de Obra";
+        if (hits >= 14) return "❄️ Oficial de 1ª";
+        return "🎄 Espíritu Navideño";
+      }
+
+      function generateVerifyCode(name, hits, timeSec) {
+        const mmss = formatTime(timeSec).replace(":", "");
+        const seed = `${name}|${hits}|${timeSec}|FRIDAMA26`;
+        let hash = 0;
+        for (let i = 0; i < seed.length; i++) {
+          hash = ((hash << 5) - hash + seed.charCodeAt(i)) | 0;
+        }
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const c1 = chars[Math.abs(hash) % chars.length];
+        const c2 = chars[Math.abs(hash >> 5) % chars.length];
+        return `PF-${String(hits).padStart(2, "0")}-${mmss}-${c1}${c2}`;
+      }
+
       function finishGame() {
         state.gameActive = false;
         clearInterval(state.timerId);
+        clearTimeout(state.advanceTimer);
         stopSpeech();
         stopListening();
         updateRoscoVisuals();
 
         const hits = state.statuses.filter((s) => s === "correct").length;
         const misses = state.statuses.filter((s) => s === "wrong").length;
+        const rankTitle = getRankBadge(hits);
+        const now = new Date();
+        const finishHour = now.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+        const verifyCode = generateVerifyCode(state.playerName, hits, state.elapsedSec);
+
         const record = {
           id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
           name: state.playerName,
           hits,
           misses,
           timeSec: state.elapsedSec,
-          date: new Date().toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+          rankTitle,
+          verifyCode,
+          date: now.toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit" }) + " " + finishHour
         };
 
-        const rankPos = saveRankingRecord(record);
-        dom.endRankBadge.textContent = `🏆 Puesto #${rankPos} en la clasificación`;
-        dom.endPlayerTitle.textContent = `¡Buen trabajo, ${state.playerName}!`;
-        dom.endHits.textContent = hits;
-        dom.endMisses.textContent = misses;
-        dom.endTime.textContent = formatTime(state.elapsedSec);
+        saveRankingRecord(record);
+        state.lastResult = {
+          ...record,
+          statuses: [...state.statuses],
+          finishHour
+        };
 
-        // Construir revisión de las 27 respuestas
-        dom.reviewList.innerHTML = "";
+        // Poblar Tarjeta Oficial
+        dom.endPlayerName.textContent = state.playerName;
+        dom.endRankTitle.textContent = rankTitle;
+        dom.endHits.textContent = `${hits}/27`;
+        dom.endMisses.textContent = String(misses);
+        dom.endTime.textContent = formatTime(state.elapsedSec);
+        dom.endFinishTime.textContent = `Finalizado ${finishHour}`;
+        dom.endVerifyCode.textContent = verifyCode;
+
+        // Cuadrícula de las 27 letras
+        dom.endLetterGrid.innerHTML = "";
         ROSCO_DATA.forEach((item, idx) => {
-          const st = state.statuses[idx];
+          const cell = document.createElement("div");
+          const isOk = state.statuses[idx] === "correct";
+          cell.className = "result-cell " + (isOk ? "correct" : "wrong");
+          cell.textContent = item.letter;
+          dom.endLetterGrid.appendChild(cell);
+        });
+
+        // Poblar modal de soluciones (disponible solo al terminar)
+        dom.solutionsList.innerHTML = "";
+        ROSCO_DATA.forEach((item, idx) => {
+          const isOk = state.statuses[idx] === "correct";
+          const given = state.givenAnswers[idx] || "(Sin respuesta)";
           const div = document.createElement("div");
-          div.className = "review-item " + (st === "correct" ? "correct" : "wrong");
+          div.className = "review-item " + (isOk ? "correct" : "wrong");
           div.innerHTML = `
             <div class="review-head">
-              <span>${item.letter} · ${item.answer}</span>
-              <span>${st === "correct" ? "✓ Acierto" : "✕ Fallo"}</span>
+              <span>${item.letter} · ${escapeHtml(item.answer)}</span>
+              <span>${isOk ? "✅ Acierto" : "❌ Fallo"}</span>
             </div>
-            <div class="review-def">${item.definition}</div>
+            <div class="review-given">Tu respuesta: ${escapeHtml(given)}</div>
+            <div class="review-def">${escapeHtml(item.definition)}</div>
           `;
-          dom.reviewList.appendChild(div);
+          dom.solutionsList.appendChild(div);
         });
 
         switchScreen("screen-end");
@@ -2282,13 +2639,66 @@
         renderStartPodium();
       }
 
+      function buildShareText() {
+        const r = state.lastResult;
+        if (!r) return "";
+        const emojis = r.statuses.map((st) => (st === "correct" ? "🟢" : "🔴"));
+        const row1 = emojis.slice(0, 9).join("");
+        const row2 = emojis.slice(9, 18).join("");
+        const row3 = emojis.slice(18, 27).join("");
+
+        return [
+          `❄️ PASAFRIDAMA · Navidad ❄️`,
+          `👤 ${r.name} · ${r.rankTitle}`,
+          `✅ ${r.hits}/27  |  ❌ ${r.misses}  |  ⏱️ ${formatTime(r.timeSec)}`,
+          ``,
+          row1,
+          row2,
+          row3,
+          ``,
+          `🔐 Código: ${r.verifyCode}`,
+          `🎯 Juega tú también: ${SHARE_URL}`
+        ].join("\n");
+      }
+
+      function copyFallback(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("¡Resultado copiado para WhatsApp!");
+        } catch (e) {
+          showToast("No se pudo copiar automáticamente");
+        }
+      }
+
+      function shareResult() {
+        const text = buildShareText();
+        if (!text) return;
+
+        if (navigator.share) {
+          navigator.share({
+            title: "Mi resultado en PasaFridama",
+            text
+          }).catch(() => {
+            copyFallback(text);
+          });
+        } else {
+          copyFallback(text);
+        }
+      }
+
       /* =======================================================================
-         10. CLASIFICACIÓN PERSISTENTE
+         13. CLASIFICACIÓN PERSISTENTE
          ======================================================================= */
       function getRanking() {
         try {
-          const raw = safeGet(KEY_RANKING, "[]");
-          const arr = JSON.parse(raw);
+          const arr = JSON.parse(safeGet(KEY_RANKING, "[]"));
           return Array.isArray(arr) ? arr : [];
         } catch (e) {
           return [];
@@ -2307,7 +2717,6 @@
         list.push(record);
         const sorted = sortRanking(list);
         safeSet(KEY_RANKING, JSON.stringify(sorted));
-        return sorted.findIndex((r) => r.id === record.id) + 1;
       }
 
       function renderStartPodium() {
@@ -2350,12 +2759,12 @@
               <div class="ranking-pos">${medals[idx] || "#" + (idx + 1)}</div>
               <div class="ranking-meta">
                 <span class="ranking-name">${escapeHtml(r.name)}</span>
-                <span class="ranking-date">${escapeHtml(r.date || "")}</span>
+                <span class="ranking-date">${escapeHtml(r.date || "")} ${r.verifyCode ? "· " + escapeHtml(r.verifyCode) : ""}</span>
               </div>
             </div>
             <div class="ranking-right">
               <div class="ranking-score">
-                <div>✓ ${r.hits} / ✕ ${r.misses}</div>
+                <div>✓ ${r.hits}/27</div>
                 <div style="font-size:0.74rem; color:var(--slate-muted);">⏱ ${formatTime(r.timeSec)}</div>
               </div>
               <button class="btn-del-row" type="button" data-del-id="${r.id}" title="Eliminar">✕</button>
@@ -2371,21 +2780,13 @@
             safeSet(KEY_RANKING, JSON.stringify(next));
             renderRankingModal();
             renderStartPodium();
-            showToast("Puntuación eliminada");
+            showToast("Registro eliminado");
           });
         });
       }
 
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
       /* =======================================================================
-         11. CONFETI CORPORATIVO EN CANVAS LIGERO
+         14. CONFETI CORPORATIVO EN CANVAS
          ======================================================================= */
       function launchConfetti() {
         try {
@@ -2397,7 +2798,7 @@
 
           const colors = ["#26328A", "#0072BC", "#00AEEF", "#E2E8F0", "#FFFFFF"];
           const pieces = [];
-          for (let i = 0; i < 85; i++) {
+          for (let i = 0; i < 90; i++) {
             pieces.push({
               x: Math.random() * canvas.width,
               y: -20 - Math.random() * canvas.height * 0.6,
@@ -2439,30 +2840,31 @@
       }
 
       /* =======================================================================
-         12. PERSISTENCIA DE AJUSTES Y EVENTOS
+         15. AJUSTES Y EVENTOS
          ======================================================================= */
       function loadSettings() {
         try {
           const saved = JSON.parse(safeGet(KEY_SETTINGS, "{}"));
           if (typeof saved.ttsEnabled === "boolean") state.ttsEnabled = saved.ttsEnabled;
-          if (typeof saved.micEnabled === "boolean") state.micEnabled = saved.micEnabled;
           if (typeof saved.handsFree === "boolean") state.handsFree = saved.handsFree;
           if (typeof saved.sfxEnabled === "boolean") state.sfxEnabled = saved.sfxEnabled;
+          if (typeof saved.speechRate === "number") state.speechRate = saved.speechRate;
           if (typeof saved.selectedVoiceURI === "string") state.selectedVoiceURI = saved.selectedVoiceURI;
         } catch (e) {}
 
         dom.optTts.checked = state.ttsEnabled;
-        dom.optMic.checked = state.micEnabled;
         dom.optHandsfree.checked = state.handsFree;
         dom.optSfx.checked = state.sfxEnabled;
+        dom.optRate.value = String(state.speechRate);
+        dom.optRateVal.textContent = state.speechRate.toFixed(2) + "x";
       }
 
       function saveSettings() {
         safeSet(KEY_SETTINGS, JSON.stringify({
           ttsEnabled: state.ttsEnabled,
-          micEnabled: state.micEnabled,
           handsFree: state.handsFree,
           sfxEnabled: state.sfxEnabled,
+          speechRate: state.speechRate,
           selectedVoiceURI: state.selectedVoiceURI
         }));
       }
@@ -2488,9 +2890,10 @@
           openModal("modal-settings");
         });
         $("btn-game-exit").addEventListener("click", () => {
-          askConfirm("Salir de la partida", "¿Seguro que quieres abandonar el rosco actual sin guardar?", () => {
+          askConfirm("Abandonar partida", "¿Seguro que quieres salir del rosco actual sin guardar el resultado?", () => {
             state.gameActive = false;
             clearInterval(state.timerId);
+            clearTimeout(state.advanceTimer);
             stopSpeech();
             stopListening();
             switchScreen("screen-start");
@@ -2498,35 +2901,33 @@
         });
 
         dom.btnMic.addEventListener("click", startListening);
-        dom.btnHit.addEventListener("click", () => {
-          setVoiceStatus("feedback-ok", "✓ Acierto manual");
-          markCurrent("correct");
+
+        dom.typedForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!state.gameActive) return;
+          const val = dom.typedInput.value.trim();
+          if (normalizeBasic(val).length < 2) {
+            setVoiceStatus("", "Escribe al menos 2 letras o pulsa Pasapalabra.");
+            return;
+          }
+          dom.typedInput.blur();
+          handlePlayerSubmission([val], val);
         });
+
         dom.btnSkip.addEventListener("click", () => {
-          setVoiceStatus("feedback-skip", "↻ Pasapalabra");
-          markCurrent("skipped");
-        });
-        dom.btnMiss.addEventListener("click", () => {
-          const ans = ROSCO_DATA[state.currentIndex].answer;
-          setVoiceStatus("feedback-err", "✕ Fallo — Era " + ans);
-          markCurrent("wrong");
+          if (!state.gameActive) return;
+          handlePlayerSubmission(["pasapalabra"], "Pasapalabra");
         });
 
         dom.btnRepeat.addEventListener("click", () => {
           if (!state.gameActive) return;
           const item = ROSCO_DATA[state.currentIndex];
-          speakText(`${item.rule}. ${item.definition}`);
+          speakText(buildSpokenClue(item));
         });
-
-        dom.btnPeek.addEventListener("click", () => {
-          state.peekVisible = !state.peekVisible;
-          dom.answerPeek.classList.toggle("visible", state.peekVisible);
-          dom.btnPeek.classList.toggle("active-toggle", state.peekVisible);
-        });
-
-        dom.btnUndo.addEventListener("click", undoLastMove);
 
         // Final
+        $("btn-share-result").addEventListener("click", shareResult);
+        $("btn-open-solutions").addEventListener("click", () => openModal("modal-solutions"));
         $("btn-play-again").addEventListener("click", () => {
           dom.playerNameInput.value = "";
           switchScreen("screen-start");
@@ -2539,38 +2940,27 @@
 
         // Ajustes
         dom.optTts.addEventListener("change", () => { state.ttsEnabled = dom.optTts.checked; saveSettings(); });
-        dom.optMic.addEventListener("change", () => { state.micEnabled = dom.optMic.checked; saveSettings(); });
         dom.optHandsfree.addEventListener("change", () => { state.handsFree = dom.optHandsfree.checked; saveSettings(); });
         dom.optSfx.addEventListener("change", () => { state.sfxEnabled = dom.optSfx.checked; saveSettings(); });
-        dom.optVoiceSelect.addEventListener("change", () => { state.selectedVoiceURI = dom.optVoiceSelect.value; saveSettings(); });
+        dom.optRate.addEventListener("input", () => {
+          state.speechRate = parseFloat(dom.optRate.value) || 1.08;
+          dom.optRateVal.textContent = state.speechRate.toFixed(2) + "x";
+          saveSettings();
+        });
+        dom.optVoiceSelect.addEventListener("change", () => {
+          state.selectedVoiceURI = dom.optVoiceSelect.value;
+          saveSettings();
+          updateDiagnostics();
+        });
 
         $("btn-test-tts").addEventListener("click", () => {
           unlockAudio();
-          speakText("Hola, bienvenidos a PasaFridama, edición especial Navidad.");
-        });
-
-        dom.optLogoFile.addEventListener("change", (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            safeSet(KEY_LOGO, String(reader.result || ""));
-            renderBrandLogos();
-            showToast("Logotipo personalizado cargado");
-          };
-          reader.readAsDataURL(file);
-        });
-
-        $("btn-reset-logo").addEventListener("click", () => {
-          safeRemove(KEY_LOGO);
-          dom.optLogoFile.value = "";
-          renderBrandLogos();
-          showToast("Logotipo oficial restaurado");
+          speakText("Con la A. Bienvenidos a PasaFridama, edición especial Navidad.");
         });
 
         // Ranking clear
         $("btn-clear-ranking").addEventListener("click", () => {
-          askConfirm("Reiniciar clasificación", "¿Quieres borrar todas las puntuaciones guardadas?", () => {
+          askConfirm("Reiniciar clasificación", "¿Quieres borrar todas las puntuaciones guardadas en este dispositivo?", () => {
             safeRemove(KEY_RANKING);
             renderRankingModal();
             renderStartPodium();
@@ -2582,7 +2972,7 @@
         document.querySelectorAll("[data-close]").forEach((btn) => {
           btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
         });
-        [dom.modalSettings, dom.modalRanking, dom.modalConfirm].forEach((backdrop) => {
+        [dom.modalSettings, dom.modalSolutions, dom.modalRanking, dom.modalConfirm].forEach((backdrop) => {
           backdrop.addEventListener("click", (e) => {
             if (e.target === backdrop) backdrop.classList.remove("open");
           });
@@ -2601,7 +2991,7 @@
       }
 
       /* =======================================================================
-         13. ARRANQUE INICIAL
+         16. ARRANQUE INICIAL
          ======================================================================= */
       function init() {
         initDecorations();
@@ -2611,7 +3001,6 @@
         renderStartPodium();
         bindEvents();
 
-        // Inicializar voces con reintento (Chrome/Safari cargan asíncronamente)
         loadVoices();
         try {
           if ("speechSynthesis" in window && window.speechSynthesis) {
