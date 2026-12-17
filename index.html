@@ -1725,7 +1725,23 @@
           letter: "Q", type: "contains", rule: "Contiene la Q",
           answer: "Adquio",
           definition: "Ecosistema del grupo con Guillermo de cerebro.",
-          aliases: ["adquio", "adquío", "aquio", "aquío", "akio", "atquio", "atrio", "adkio", "adqui", "alquio", "arquio", "adquis", "antio", "acio"]
+          aliases: [
+            "adquio", "adkio", "azquio", "azkio", "hazkio", "hazquio",
+            "askio", "asquio", "haskio", "hasquio", "hadquio", "atquio",
+            "atkio", "aquio", "akio", "ascio", "atrio", "haz quio",
+            "haz kio", "as quio", "az kio", "ad quio", "haz que",
+            "haz que o", "has kio", "aski", "hazki", "azki",
+            "adquío", "hazkío", "azkío", "askío"
+          ],
+          // Acepta cualquier pronunciación o transcripción similar a Hazkio / Azkio / Askio / Adquio
+          customMatch: function (normText) {
+            const compact = normText.replace(/\s+/g, "");
+            if (/^h?a[dzst]?[qkcs]u?i[ou]?s?$/.test(compact)) return true;
+            if (/(hazk|azk|ask|adqu|adk|asqu|azqu|hazqu|haz que)/.test(normText)) return true;
+            const ph = spanishPhonetic(compact);
+            const refs = ["adkio", "askio", "akio"];
+            return refs.some((ref) => levenshtein(ph, ref) <= 1);
+          }
         },
         {
           letter: "R", type: "starts", rule: "Empieza por la R",
@@ -2168,7 +2184,7 @@
         const cleanDef = item.definition
           .replace(/\.{3}/g, ", ")
           .replace(/\(Dos palabras\)/gi, "Dos palabras. ")
-          .replace(/\b15h\b/gi, "quince horas")
+          .replace(/\b15h\b/gi, "tres de la tarde")
           .replace(/\s+/g, " ")
           .trim();
 
