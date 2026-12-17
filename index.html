@@ -683,7 +683,6 @@
       color: #92400e;
     }
 
-    /* Animación de ondas cuando escucha */
     .sound-waves {
       display: none;
       align-items: center;
@@ -725,8 +724,6 @@
       box-shadow: var(--shadow-btn);
       padding: 16px 18px;
       font-size: 1.06rem;
-      position: relative;
-      overflow: hidden;
     }
 
     .btn-mic.listening {
@@ -863,7 +860,6 @@
       text-transform: uppercase;
     }
 
-    /* Cuadrícula visual de las 27 letras */
     .result-grid-wrap {
       width: 100%;
       background: var(--white);
@@ -923,9 +919,35 @@
       padding: 15px 18px;
     }
 
-    /* Soluciones desplegables SOLO al terminar */
+    /* Desglose desplegable de soluciones */
+    .solutions-details {
+      width: 100%;
+      background: var(--white);
+      border: 1.5px solid var(--ice-border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .solutions-details summary {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--fridama-indigo);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+    }
+
+    .solutions-details summary::-webkit-details-marker {
+      display: none;
+    }
+
     .review-list {
-      max-height: 340px;
+      margin-top: 10px;
+      max-height: 320px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -969,7 +991,7 @@
     }
 
     /* =========================================================================
-       7. MODALES (AJUSTES, CLASIFICACIÓN, SOLUCIONES Y CONFIRMACIÓN)
+       7. MODALES (AJUSTES, CLASIFICACIÓN Y CONFIRMACIÓN)
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -1314,7 +1336,7 @@
         </div>
 
         <button id="btn-start-game" class="btn btn-primary" type="button">
-          ▶ ¡Jugar Rosco!
+          ▶ Empezar Rosco
         </button>
 
         <div class="btn-row-2">
@@ -1447,9 +1469,14 @@
           📤 Compartir resultado
         </button>
 
-        <button id="btn-open-solutions" class="btn btn-secondary" type="button" style="width:100%;">
-          📋 Ver soluciones del rosco
-        </button>
+        <!-- Desglose desplegable de las 27 respuestas correctas -->
+        <details class="solutions-details" id="solutions-details">
+          <summary>
+            <span>📋 Ver las 27 soluciones del rosco</span>
+            <span>▾</span>
+          </summary>
+          <div id="solutions-list" class="review-list"></div>
+        </details>
 
         <div class="btn-row-2">
           <button id="btn-play-again" class="btn btn-primary" type="button" style="font-size:0.94rem; padding:13px;">
@@ -1487,7 +1514,7 @@
       <div class="setting-row">
         <div class="setting-info">
           <span class="setting-label">Modo Manos Libres</span>
-          <span class="setting-sub">Abre el micro automáticamente 450 ms tras leer</span>
+          <span class="setting-sub">Abre el micro automáticamente 350 ms tras leer</span>
         </div>
         <label class="switch">
           <input type="checkbox" id="opt-handsfree" />
@@ -1520,7 +1547,7 @@
           <option value="">Automática (mejor voz en español)</option>
         </select>
         <button id="btn-test-tts" class="btn btn-secondary" type="button" style="margin-top:4px;">
-          🔊 Probar voz
+          🔊 Probar lectura
         </button>
       </div>
 
@@ -1531,19 +1558,6 @@
         <div id="diag-stt">Micrófono (SpeechRecognition): comprobando...</div>
         <div id="diag-last">Último estado: Listo</div>
       </div>
-    </div>
-  </div>
-
-  <!-- =======================================================================
-       MODAL: SOLUCIONES DEL ROSCO (DISPONIBLE SOLO AL TERMINAR)
-       ======================================================================= -->
-  <div id="modal-solutions" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="solutions-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 class="modal-title" id="solutions-title">📋 Soluciones del Rosco</h3>
-        <button class="btn-close-modal" type="button" data-close="modal-solutions">✕</button>
-      </div>
-      <div id="solutions-list" class="review-list"></div>
     </div>
   </div>
 
@@ -1587,44 +1601,194 @@
       "use strict";
 
       /* =======================================================================
-         1. LAS 27 PALABRAS, REGLAS, DEFINICIONES EXACTAS Y ALIAS FONÉTICOS
+         1. LAS 27 PALABRAS, REGLAS, DEFINICIONES, ALIAS Y CUSTOM MATCH
          ======================================================================= */
       const ROSCO_DATA = [
-        { letter: "A", type: "starts", rule: "Empieza por la A", answer: "Acometida", definition: "Parte de la instalación que conecta un edificio con la red... y no sería la primera vez que nos arde alguna.", aliases: ["acometida", "acometidas"] },
-        { letter: "B", type: "starts", rule: "Empieza por la B", answer: "Búfalo", definition: "Animal salvaje cuyo nombre, visto lo visto en la cena del año pasado, resulta bastante peligroso pronunciar en voz alta.", aliases: ["bufalo", "bufalos"] },
-        { letter: "C", type: "starts", rule: "Empieza por la C", answer: "Cookies", definition: "Casi siempre cargan con la culpa cuando viene Víctor a arreglarte el ordenador.", aliases: ["cookies", "cookie", "cuquis", "cuqui", "coquis", "coqui", "kukis", "kuki", "cukis", "cuki", "cokis", "coki", "galletas"] },
-        { letter: "D", type: "starts", rule: "Empieza por la D", answer: "Diferencial", definition: "Protección del cuadro eléctrico que te salva de un calambrazo.", aliases: ["diferencial", "interruptor diferencial", "diferenciales"] },
-        { letter: "E", type: "starts", rule: "Empieza por la E", answer: "Equipo", definition: "Uno de los 4 nuevos valores de Fridama.", aliases: ["equipo", "trabajo en equipo", "equipos"] },
-        { letter: "F", type: "starts", rule: "Empieza por la F", answer: "Froiz", definition: "Supermercado de confianza en el que tomar un café en buena compañía.", aliases: ["froiz", "frois", "froy", "froys", "froid", "freud", "froi", "flois", "froz", "supermercados froiz", "supermercado froiz", "trois"] },
-        { letter: "G", type: "starts", rule: "Empieza por la G", answer: "Grupo electrógeno", definition: "(Dos palabras) Máquina ruidosa que entra a generar corriente cuando la red eléctrica se coge el día libre.", aliases: ["grupo electrogeno", "grupos electrogenos", "grupo electrogena", "grupo electro geno"] },
-        { letter: "H", type: "contains", rule: "Contiene la H", answer: "Churrasco", definition: "Festín a la brasa que ostenta el título al mejor team building hasta la fecha.", aliases: ["churrasco", "churrascos", "churrasco gallego"] },
-        { letter: "I", type: "starts", rule: "Empieza por la I", answer: "Inverdama", definition: "Grupo empresarial al que pertenecemos.", aliases: ["inverdama", "inver dama", "inberdama", "inber dama", "imberdama", "inverdamas", "inverdana", "invergamma", "inverda"] },
-        { letter: "J", type: "starts", rule: "Empieza por la J", answer: "Julio", definition: "Unidad de energía en física y esperado mes en el que arranca el horario de verano.", aliases: ["julio", "mes de julio", "julios"] },
-        { letter: "K", type: "starts", rule: "Empieza por la K", answer: "Kilovatio", definition: "Mil vatios.", aliases: ["kilovatio", "kilovatios", "kilowatio", "kilowatios", "quilovatio", "quilovatios", "kilobatio", "kilobatios", "kw"] },
-        { letter: "L", type: "starts", rule: "Empieza por la L", answer: "Lorena", definition: "Compañera nuestra que lo mismo coge una llamada que pasa lista en la oficina.", aliases: ["lorena"] },
-        { letter: "M", type: "starts", rule: "Empieza por la M", answer: "Madrugar", definition: "Lo que conviene hacer si no quieres cruzar la puerta pasadas las nueve y acabar pagando el desayuno.", aliases: ["madrugar", "madruga", "madrugando"] },
-        { letter: "N", type: "starts", rule: "Empieza por la N", answer: "Navidad", definition: "Única época del año en la que llevar un jersey con un rosco en el pecho puede darte premio.", aliases: ["navidad", "navidades"] },
-        { letter: "Ñ", type: "contains", rule: "Contiene la Ñ", answer: "Coruña", definition: "Provincia en la que se ubican las oficinas centrales de Fridama.", aliases: ["coruna", "a coruna", "la coruna", "coruña", "a coruña", "la coruña"] },
-        { letter: "O", type: "starts", rule: "Empieza por la O", answer: "Ohmio", definition: "Unidad de medida de la resistencia eléctrica.", aliases: ["ohmio", "ohmios", "omio", "omios", "homio", "homios", "omnio", "omnios", "homnio", "ohmnio", "ohm"] },
-        { letter: "P", type: "starts", rule: "Empieza por la P", answer: "Pichón", definition: "Cría de la paloma... y apodo de ilustre compañero con mucho tacto y empatía.", aliases: ["pichon", "pichón", "pichones"] },
-        { letter: "Q", type: "contains", rule: "Contiene la Q", answer: "Adquio", definition: "Ecosistema del grupo con Guillermo de cerebro.", aliases: ["adquio", "adquió", "aquio", "adkio", "akio", "atquio", "atrio", "adqio", "asquio", "alquio", "adcio", "adquilo", "adquios", "atkio", "aquillo"] },
-        { letter: "R", type: "starts", rule: "Empieza por la R", answer: "Reloj", definition: "Regalo que le hicieron este año a los que cumplieron 20 años en la empresa.", aliases: ["reloj", "relojes", "relo"] },
-        { letter: "S", type: "starts", rule: "Empieza por la S", answer: "Simon", definition: "Comparte nombre con una famosa marca de mecanismos eléctricos, pero este es corredor profesional y también hace cafés.", aliases: ["simon", "simón", "saimon", "symon", "simo"] },
-        { letter: "T", type: "starts", rule: "Empieza por la T", answer: "Tortilla", definition: "Manjar que funciona como moneda oficial en los cumpleaños y apuestas de Fridama.", aliases: ["tortilla", "tortillas", "tortilla de patata", "tortilla de patatas"] },
-        { letter: "U", type: "starts", rule: "Empieza por la U", answer: "Urgencia", definition: "Lo más probable es que surja un viernes a las 15h.", aliases: ["urgencia", "urgencias", "urgente"] },
-        { letter: "V", type: "starts", rule: "Empieza por la V", answer: "Vacaciones", definition: "Lo que me voy a ganar con mi jersey PasaFridama si se hace justicia hoy.", aliases: ["vacaciones", "vacacion", "vacación"] },
-        { letter: "W", type: "starts", rule: "Empieza por la W", answer: "Whisky", definition: "Bebida espirituosa que puede ser el plan B en cuanto se termina el tequila.", aliases: ["whisky", "whiskey", "guisqui", "güisqui", "wiski", "wisky", "guisky", "guiski", "viski", "bisky", "whiskies"] },
-        { letter: "X", type: "contains", rule: "Contiene la X", answer: "Petrix", definition: "Nombre artístico de nuestro compañero compositor.", aliases: ["petrix", "petris", "pedrix", "pedris", "petriks", "petric", "petri", "betrix", "petricks", "petriz"] },
-        { letter: "Y", type: "contains", rule: "Contiene la Y", answer: "Spotify", definition: "Aplicación que nos facilita el buen ambiente en la oficina.", aliases: ["spotify", "espotifai", "espotify", "spotifai", "espotifi", "spotifi", "espotifay", "spotifay", "spoti"] },
-        { letter: "Z", type: "starts", rule: "Empieza por la Z", answer: "Zara", definition: "Principal cadena de nuestro gran cliente; si sus tiendas brillan y están a la temperatura perfecta, ya sabes quién pasó por allí.", aliases: ["zara", "sara", "tiendas zara"] }
+        {
+          letter: "A", type: "starts", rule: "Empieza por la A",
+          answer: "Acometida",
+          definition: "Parte de la instalación que conecta un edificio con la red... y no sería la primera vez que nos arde alguna.",
+          aliases: ["acometida", "la acometida", "una acometida"]
+        },
+        {
+          letter: "B", type: "starts", rule: "Empieza por la B",
+          answer: "Búfalo",
+          definition: "Animal salvaje cuyo nombre, visto lo visto en la cena del año pasado, resulta bastante peligroso pronunciar en voz alta.",
+          aliases: ["bufalo", "búfalo", "el bufalo", "un bufalo"]
+        },
+        {
+          letter: "C", type: "starts", rule: "Empieza por la C",
+          answer: "Cookies",
+          definition: "Casi siempre cargan con la culpa cuando viene Víctor a arreglarte el ordenador.",
+          aliases: ["cookies", "cookie", "cuquis", "cuqui", "coquis", "coqui", "kukis", "kuki", "cukis", "cuki", "las cookies", "las cuquis"]
+        },
+        {
+          letter: "D", type: "starts", rule: "Empieza por la D",
+          answer: "Diferencial",
+          definition: "Protección del cuadro eléctrico que te salva de un calambrazo.",
+          aliases: ["diferencial", "el diferencial", "interruptor diferencial"]
+        },
+        {
+          letter: "E", type: "starts", rule: "Empieza por la E",
+          answer: "Equipo",
+          definition: "Uno de los 4 nuevos valores de Fridama.",
+          aliases: ["equipo", "el equipo", "trabajo en equipo"]
+        },
+        {
+          letter: "F", type: "starts", rule: "Empieza por la F",
+          answer: "Froiz",
+          definition: "Supermercado de confianza en el que tomar un café en buena compañía.",
+          aliases: ["froiz", "frois", "froy", "froi", "froys", "flois", "freud", "froid", "froidz", "el froiz", "supermercados froiz"]
+        },
+        {
+          letter: "G", type: "starts", rule: "Empieza por la G",
+          answer: "Grupo electrógeno",
+          definition: "(Dos palabras) Máquina ruidosa que entra a generar corriente cuando la red eléctrica se coge el día libre.",
+          aliases: ["grupo electrogeno", "grupo electrógeno", "grupos electrogenos", "electrogeno", "electrógeno"]
+        },
+        {
+          letter: "H", type: "contains", rule: "Contiene la H",
+          answer: "Churrasco",
+          definition: "Festín a la brasa que ostenta el título al mejor team building hasta la fecha.",
+          aliases: ["churrasco", "churrascada", "el churrasco", "un churrasco", "una churrascada", "la churrascada"]
+        },
+        {
+          letter: "I", type: "starts", rule: "Empieza por la I",
+          answer: "Inverdama",
+          definition: "Grupo empresarial al que pertenecemos.",
+          aliases: [
+            "inverdama", "inver dama", "inberdama", "enverdama", "enver dama",
+            "en verdad", "en verdad ma", "en verdad me", "en verdad a", "en verdad ama",
+            "en verdad da", "en verdad dama", "en verdad mas", "en verdad más",
+            "en verdad va", "en verdad ya", "en verdad la", "en verdad nada",
+            "imberdama", "inverdam", "verdama", "ver dama"
+          ],
+          // Regla personalizada para capturas reales de voz ("en verdad..." etc.)
+          customMatch: function (normText) {
+            return (
+              normText.includes("en verdad") ||
+              normText.includes("inverd") ||
+              normText.includes("imberd") ||
+              normText.includes("verdama")
+            );
+          }
+        },
+        {
+          letter: "J", type: "starts", rule: "Empieza por la J",
+          answer: "Julio",
+          definition: "Unidad de energía en física y esperado mes en el que arranca el horario de verano.",
+          aliases: ["julio", "mes de julio"]
+        },
+        {
+          letter: "K", type: "starts", rule: "Empieza por la K",
+          answer: "Kilovatio",
+          definition: "Mil vatios.",
+          aliases: ["kilovatio", "kilovatios", "quilovatio", "kilowatio", "kilowatios", "kilowatt", "kw"]
+        },
+        {
+          letter: "L", type: "starts", rule: "Empieza por la L",
+          answer: "Lorena",
+          definition: "Compañera nuestra que lo mismo coge una llamada que pasa lista en la oficina.",
+          aliases: ["lorena", "lore", "la lore", "la lorena"]
+        },
+        {
+          letter: "M", type: "starts", rule: "Empieza por la M",
+          answer: "Madrugar",
+          definition: "Lo que conviene hacer si no quieres cruzar la puerta pasadas las nueve y acabar pagando el desayuno.",
+          aliases: ["madrugar", "madrugada"]
+        },
+        {
+          letter: "N", type: "starts", rule: "Empieza por la N",
+          answer: "Navidad",
+          definition: "Única época del año en la que llevar un jersey con un rosco en el pecho puede darte premio.",
+          aliases: ["navidad", "la navidad", "navidades"]
+        },
+        {
+          letter: "Ñ", type: "contains", rule: "Contiene la Ñ",
+          answer: "Coruña",
+          definition: "Provincia en la que se ubican las oficinas centrales de Fridama.",
+          aliases: ["coruña", "coruna", "a coruña", "la coruña", "a coruna", "la coruna"]
+        },
+        {
+          letter: "O", type: "starts", rule: "Empieza por la O",
+          answer: "Ohmio",
+          definition: "Unidad de medida de la resistencia eléctrica.",
+          aliases: ["ohmio", "ohmios", "omio", "omios", "homio", "omnio", "ohm", "ohms"]
+        },
+        {
+          letter: "P", type: "starts", rule: "Empieza por la P",
+          answer: "Pichón",
+          definition: "Cría de la paloma... y apodo de ilustre compañero con mucho tacto y empatía.",
+          aliases: ["pichon", "pichón", "el pichon", "el pichón"]
+        },
+        {
+          letter: "Q", type: "contains", rule: "Contiene la Q",
+          answer: "Adquio",
+          definition: "Ecosistema del grupo con Guillermo de cerebro.",
+          aliases: ["adquio", "adquío", "aquio", "aquío", "akio", "atquio", "atrio", "adkio", "adqui", "alquio", "arquio", "adquis", "antio", "acio"]
+        },
+        {
+          letter: "R", type: "starts", rule: "Empieza por la R",
+          answer: "Reloj",
+          definition: "Regalo que le hicieron este año a los que cumplieron 20 años en la empresa.",
+          aliases: ["reloj", "un reloj", "el reloj"]
+        },
+        {
+          letter: "S", type: "starts", rule: "Empieza por la S",
+          answer: "Simon",
+          definition: "Comparte nombre con una famosa marca de mecanismos eléctricos, pero este es corredor profesional y también hace cafés.",
+          aliases: ["simon", "simón", "saimon", "symon"]
+        },
+        {
+          letter: "T", type: "starts", rule: "Empieza por la T",
+          answer: "Tortilla",
+          definition: "Manjar que funciona como moneda oficial en los cumpleaños y apuestas de Fridama.",
+          aliases: ["tortilla", "la tortilla", "tortilla de patata", "tortilla de patatas", "tortilla española"]
+        },
+        {
+          letter: "U", type: "starts", rule: "Empieza por la U",
+          answer: "Urgencia",
+          definition: "Lo más probable es que surja un viernes a las 15h.",
+          aliases: ["urgencia", "urgencias", "una urgencia"]
+        },
+        {
+          letter: "V", type: "starts", rule: "Empieza por la V",
+          answer: "Vacaciones",
+          definition: "Lo que me voy a ganar con mi jersey PasaFridama si se hace justicia hoy.",
+          aliases: ["vacaciones", "vacacion", "vacación", "unas vacaciones"]
+        },
+        {
+          letter: "W", type: "starts", rule: "Empieza por la W",
+          answer: "Whisky",
+          definition: "Bebida espirituosa que puede ser el plan B en cuanto se termina el tequila.",
+          aliases: ["whisky", "whiskey", "wisky", "wiskey", "guisqui", "güisqui", "wiski", "el whisky"]
+        },
+        {
+          letter: "X", type: "contains", rule: "Contiene la X",
+          answer: "Petrix",
+          definition: "Nombre artístico de nuestro compañero compositor.",
+          aliases: ["petrix", "petris", "pedrix", "petric", "petriks", "petri", "betrix", "petricks", "patrick", "patrix", "petrics"]
+        },
+        {
+          letter: "Y", type: "contains", rule: "Contiene la Y",
+          answer: "Spotify",
+          definition: "Aplicación que nos facilita el buen ambiente en la oficina.",
+          aliases: ["spotify", "espotifai", "spotifai", "espotify", "spoti", "espoti", "spoty"]
+        },
+        {
+          letter: "Z", type: "starts", rule: "Empieza por la Z",
+          answer: "Zara",
+          definition: "Principal cadena de nuestro gran cliente; si sus tiendas brillan y están a la temperatura perfecta, ya sabes quién pasó por allí.",
+          aliases: ["zara", "sara"]
+        }
       ];
 
       const SHARE_URL = "https://diegobp33.github.io/pasafridama/";
-      const KEY_RANKING = "pasafridama_qr_ranking_v3";
-      const KEY_SETTINGS = "pasafridama_qr_settings_v3";
+      const KEY_RANKING = "pasafridama_qr_ranking_v4";
+      const KEY_SETTINGS = "pasafridama_qr_settings_v4";
 
       /* =======================================================================
-         2. ALMACENAMIENTO SEGURO (localStorage CON RESPALDO EN MEMORIA)
+         2. ALMACENAMIENTO SEGURO (localStorage CON FALLBACK EN MEMORIA)
          ======================================================================= */
       const memoryStore = {};
       function safeGet(key, fallback) {
@@ -1653,19 +1817,19 @@
          ======================================================================= */
       const state = {
         playerName: "",
-        statuses: [],       // "pending" | "skipped" | "correct" | "wrong"
-        givenAnswers: [],   // respuesta dada por el jugador para cada letra
+        statuses: [],
+        givenAnswers: [],
         currentIndex: 0,
         round: 1,
         gameActive: false,
         elapsedSec: 0,
         timerId: null,
         advanceTimer: null,
-        lastResult: null,   // objeto de la última partida terminada (para compartir)
+        lastResult: null,
 
         // Ajustes
         ttsEnabled: true,
-        handsFree: false,   // Desactivado por defecto para evitar disparos por ruido
+        handsFree: false,
         sfxEnabled: true,
         speechRate: 1.08,
         selectedVoiceURI: "",
@@ -1678,7 +1842,7 @@
         isListening: false,
         handsFreeTimer: null,
         speakTimer: null,
-        currentUtterance: null, // Referencia global anti-GC
+        currentUtterance: null,
         recognition: null,
         audioCtx: null,
         lastDiag: "Listo"
@@ -1726,10 +1890,10 @@
         endLetterGrid: $("end-letter-grid"),
         endFinishTime: $("end-finish-time"),
         endVerifyCode: $("end-verify-code"),
+        solutionsDetails: $("solutions-details"),
         solutionsList: $("solutions-list"),
 
         modalSettings: $("modal-settings"),
-        modalSolutions: $("modal-solutions"),
         modalRanking: $("modal-ranking"),
         modalConfirm: $("modal-confirm"),
         confirmTitle: $("confirm-title"),
@@ -1777,12 +1941,6 @@
         }
       }
 
-      /**
-       * Logotipo SVG fiel de PASAFRIDAMA:
-       * - "PASA" en índigo bold italic con gorrito navideño azul y blanco sobre la P
-       * - 3 ondas horizontales fluidas en S (#00AEEF, #0072BC, #26328A)
-       * - "FRI" (#26328A) + "DAMA" (#00AEEF) en bold italic sin subrayado
-       */
       function getPasaFridamaSVG(compact) {
         if (compact) {
           return `
@@ -1802,24 +1960,17 @@
 
         return `
           <svg class="brand-lockup-svg" viewBox="0 0 620 116" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PASAFRIDAMA">
-            <!-- Gorrito navideño minimalista en azul y blanco sobre la P -->
             <g transform="translate(10, 4) rotate(-10)">
               <path d="M4 26 C10 8, 25 1, 41 9 C33 13, 30 19, 34 25 Z" fill="#0072BC" stroke="#26328A" stroke-width="2" stroke-linejoin="round"/>
               <rect x="2" y="22" width="33" height="8" rx="4" fill="#FFFFFF" stroke="#C5E2FA" stroke-width="1.6"/>
               <circle cx="42" cy="9.5" r="4.5" fill="#FFFFFF" stroke="#00AEEF" stroke-width="1.6"/>
             </g>
-
-            <!-- PASA -->
             <text x="12" y="94" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="66" font-weight="900" font-style="italic" letter-spacing="-2.8" fill="#26328A">PASA</text>
-
-            <!-- Tres ondas horizontales oficiales de Fridama -->
             <g transform="translate(194, 34)">
               <path d="M12 20 C21 2, 37 0, 56 10 C71 18, 84 18, 97 3 C90 21, 74 28, 56 19 C38 12, 24 13, 12 20 Z" fill="#00AEEF"/>
               <path d="M6 40 C15 22, 31 20, 50 30 C65 38, 78 38, 91 23 C84 41, 68 48, 50 39 C32 32, 18 33, 6 40 Z" fill="#0072BC"/>
               <path d="M0 60 C9 42, 25 40, 44 50 C59 58, 72 58, 85 43 C78 61, 62 68, 44 59 C26 52, 12 53, 0 60 Z" fill="#26328A"/>
             </g>
-
-            <!-- FRIDAMA (FRI índigo + DAMA cian, sin subrayado) -->
             <text x="296" y="94" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="66" font-weight="900" font-style="italic" letter-spacing="-2.4">
               <tspan fill="#26328A">FRI</tspan><tspan fill="#00AEEF">DAMA</tspan>
             </text>
@@ -1933,7 +2084,7 @@
 
         const name = (voice.name || "").toLowerCase();
         const highPriority = ["google español", "natural", "online", "enhanced", "mejorada", "premium"];
-        const goodNames = ["mónica", "monica", "marisol", "lucia", "lucía", "elena", "helena", "paulina"];
+        const goodNames = ["mónica", "monica", "marisol", "paulina", "lucia", "lucía", "elena", "helena"];
 
         highPriority.forEach((kw) => {
           if (name.includes(kw)) score += 35;
@@ -1942,7 +2093,7 @@
           if (name.includes(kw)) score += 25;
         });
 
-        if (voice.localService === false) score += 10; // Suele indicar voz neuronal en la nube
+        if (voice.localService === false) score += 10;
         return score;
       }
 
@@ -1985,7 +2136,6 @@
           const list = window.speechSynthesis.getVoices() || [];
           state.voices = list;
 
-          // Ordenar voces en español por puntuación de calidad
           const esVoices = list
             .filter((v) => (v.lang || "").toLowerCase().startsWith("es"))
             .sort((a, b) => scoreSpanishVoice(b) - scoreSpanishVoice(a));
@@ -2009,9 +2159,6 @@
         }
       }
 
-      /**
-       * Preprocesa la pista SOLO para lectura fluida sin alterar el texto en pantalla.
-       */
       function buildSpokenClue(item) {
         const spokenLetter = item.letter === "Ñ" ? "eñe" : item.letter;
         const prefix = item.type === "contains"
@@ -2047,11 +2194,11 @@
           return;
         }
 
-        // Pausa de 120ms tras cancel() para blindar Chrome Android / Safari iOS
+        // Pausa de 100ms tras cancel() para blindar Chrome Android / Safari iOS
         state.speakTimer = setTimeout(() => {
           try {
             const utter = new SpeechSynthesisUtterance(text);
-            state.currentUtterance = utter; // Evita garbage collection prematuro
+            state.currentUtterance = utter; // Evita garbage collection en móvil
             utter.lang = "es-ES";
             utter.rate = state.speechRate;
             utter.pitch = 1.0;
@@ -2080,11 +2227,11 @@
             updateDiagnostics("Excepción lectura");
             if (onEndCallback) onEndCallback();
           }
-        }, 120);
+        }, 100);
       }
 
       /* =======================================================================
-         9. MOTOR DE VALIDACIÓN INTELIGENTE (FONÉTICA ESPAÑOLA + LEVENSHTEIN)
+         9. MOTOR DE VALIDACIÓN INTELIGENTE (FONÉTICA + LEVENSHTEIN + CUSTOM)
          ======================================================================= */
       function normalizeBasic(str) {
         return String(str || "")
@@ -2099,8 +2246,9 @@
       function stripSpokenPrefixes(str) {
         let s = normalizeBasic(str);
         const prefixes = [
-          "la respuesta es ", "creo que es ", "yo digo ", "respuesta ",
-          "es una ", "es un ", "es el ", "es la ", "pues ", "digo ", "es ",
+          "la respuesta es ", "creo que es ", "yo diria ", "yo digo ",
+          "respuesta ", "diria que es ", "diria ", "es una ", "es un ",
+          "es el ", "es la ", "pues ", "digo ", "es ",
           "los ", "las ", "una ", "uno ", "el ", "la ", "un "
         ];
         let changed = true;
@@ -2117,12 +2265,6 @@
         return s;
       }
 
-      /**
-       * Esqueleto fonético del español:
-       * - Quita h (respetando ch)
-       * - v->b, z->s, c(e/i)->s, qu/c(a/o/u)/k->k, ll/y->i, g(e/i)->j, w->u
-       * - Colapsa letras repetidas
-       */
       function spanishPhonetic(str) {
         let s = normalizeBasic(str);
         if (!s) return "";
@@ -2168,14 +2310,11 @@
         if (candidatePh === targetPh) return true;
 
         const len = targetPh.length;
-        if (len <= 4) {
-          // Palabras cortas: solo coincidencia exacta o fonética exacta
-          return false;
-        }
+        if (len <= 4) return false;
+
         const dist = levenshtein(candidatePh, targetPh);
-        if (len <= 7) {
-          return dist <= 1;
-        }
+        if (len <= 7) return dist <= 1;
+
         const maxLen = Math.max(candidatePh.length, len);
         const similarity = 1 - dist / maxLen;
         return dist <= 2 || similarity >= 0.78;
@@ -2197,10 +2336,6 @@
         return false;
       }
 
-      /**
-       * Evalúa una lista de alternativas (voz o texto escrito) contra el ítem actual.
-       * Devuelve: "skip" | "correct" | "wrong"
-       */
       function validateAnswer(alternatives, item) {
         if (checkSkipCommand(alternatives)) return "skip";
 
@@ -2210,10 +2345,16 @@
 
         for (const raw of alternatives) {
           const normFull = normalizeBasic(raw);
+          if (!normFull) continue;
+
+          // 1. Comprobar regla personalizada (ej. Inverdama -> "en verdad...")
+          if (typeof item.customMatch === "function" && item.customMatch(normFull)) {
+            return "correct";
+          }
+
           const stripped = stripSpokenPrefixes(raw);
           if (!stripped) continue;
 
-          // Construir sub-candidatos (frase completa, sin prefijos, palabras sueltas y bigramas)
           const words = stripped.split(" ").filter(Boolean);
           const candidates = new Set([normFull, stripped]);
           if (words.length <= 5) {
@@ -2236,7 +2377,7 @@
       }
 
       /* =======================================================================
-         10. RECONOCIMIENTO DE VOZ (SpeechRecognition MEJORADO)
+         10. RECONOCIMIENTO DE VOZ (SpeechRecognition)
          ======================================================================= */
       function setVoiceStatus(cls, text) {
         dom.voiceStatus.className = "voice-status" + (cls ? " " + cls : "");
@@ -2279,7 +2420,6 @@
               return;
             }
 
-            // Resultado final: recoger hasta 8 alternativas
             stopListening();
             const alternatives = [];
             for (let i = 0; i < res.length; i++) {
@@ -2290,7 +2430,6 @@
             const primary = alternatives[0] || "";
             updateDiagnostics(`Oído: "${primary}" (${alternatives.length} alt.)`);
 
-            // Ignorar capturas accidentales de menos de 2 caracteres sin penalizar
             if (normalizeBasic(primary).length < 2) {
               setVoiceStatus("", "No te he entendido bien, repite o escríbelo.");
               return;
@@ -2335,7 +2474,6 @@
           dom.typedInput.focus();
           return;
         }
-        // Detener inmediatamente la lectura si el usuario pulsa el micrófono
         stopSpeech();
         if (state.isListening) {
           stopListening();
@@ -2418,19 +2556,19 @@
         if (shouldSpeak && state.ttsEnabled) {
           const spoken = buildSpokenClue(item);
           speakText(spoken, () => {
-            // Pausa anti-eco de 450ms antes de abrir micro en modo manos libres
+            // Pausa anti-eco de 350ms antes de abrir el micrófono en modo manos libres
             if (state.gameActive && state.handsFree && state.sttSupported) {
               state.handsFreeTimer = setTimeout(() => {
                 if (state.gameActive && !state.isSpeaking && !state.isListening) {
                   startListening();
                 }
-              }, 450);
+              }, 350);
             }
           });
         } else if (shouldSpeak && !state.ttsEnabled && state.handsFree && state.sttSupported) {
           state.handsFreeTimer = setTimeout(() => {
             if (state.gameActive && !state.isListening) startListening();
-          }, 450);
+          }, 350);
         }
       }
 
@@ -2469,7 +2607,6 @@
           playSfx("hit");
           setVoiceStatus("feedback-ok", "✅ ¡Correcto!");
         } else {
-          // Sin desvelar la solución hasta acabar el rosco
           state.statuses[state.currentIndex] = "wrong";
           playSfx("miss");
           setVoiceStatus("feedback-err", `❌ Fallo · Dijiste «${displayRaw}»`);
@@ -2510,7 +2647,6 @@
         }
         dom.nameError.textContent = "";
 
-        // Desbloquear audio y síntesis de voz en el toque directo
         unlockAudio();
         try {
           if (state.ttsSupported && window.speechSynthesis) {
@@ -2597,7 +2733,6 @@
           finishHour
         };
 
-        // Poblar Tarjeta Oficial
         dom.endPlayerName.textContent = state.playerName;
         dom.endRankTitle.textContent = rankTitle;
         dom.endHits.textContent = `${hits}/27`;
@@ -2605,8 +2740,8 @@
         dom.endTime.textContent = formatTime(state.elapsedSec);
         dom.endFinishTime.textContent = `Finalizado ${finishHour}`;
         dom.endVerifyCode.textContent = verifyCode;
+        dom.solutionsDetails.open = false;
 
-        // Cuadrícula de las 27 letras
         dom.endLetterGrid.innerHTML = "";
         ROSCO_DATA.forEach((item, idx) => {
           const cell = document.createElement("div");
@@ -2616,7 +2751,6 @@
           dom.endLetterGrid.appendChild(cell);
         });
 
-        // Poblar modal de soluciones (disponible solo al terminar)
         dom.solutionsList.innerHTML = "";
         ROSCO_DATA.forEach((item, idx) => {
           const isOk = state.statuses[idx] === "correct";
@@ -2715,8 +2849,7 @@
       function saveRankingRecord(record) {
         const list = getRanking();
         list.push(record);
-        const sorted = sortRanking(list);
-        safeSet(KEY_RANKING, JSON.stringify(sorted));
+        safeSet(KEY_RANKING, JSON.stringify(sortRanking(list)));
       }
 
       function renderStartPodium() {
@@ -2870,7 +3003,6 @@
       }
 
       function bindEvents() {
-        // Inicio
         $("btn-start-game").addEventListener("click", startGame);
         dom.playerNameInput.addEventListener("keydown", (e) => {
           if (e.key === "Enter") startGame();
@@ -2884,7 +3016,6 @@
           openModal("modal-settings");
         });
 
-        // Juego
         $("btn-game-settings").addEventListener("click", () => {
           loadVoices();
           openModal("modal-settings");
@@ -2925,9 +3056,7 @@
           speakText(buildSpokenClue(item));
         });
 
-        // Final
         $("btn-share-result").addEventListener("click", shareResult);
-        $("btn-open-solutions").addEventListener("click", () => openModal("modal-solutions"));
         $("btn-play-again").addEventListener("click", () => {
           dom.playerNameInput.value = "";
           switchScreen("screen-start");
@@ -2938,7 +3067,6 @@
           openModal("modal-ranking");
         });
 
-        // Ajustes
         dom.optTts.addEventListener("change", () => { state.ttsEnabled = dom.optTts.checked; saveSettings(); });
         dom.optHandsfree.addEventListener("change", () => { state.handsFree = dom.optHandsfree.checked; saveSettings(); });
         dom.optSfx.addEventListener("change", () => { state.sfxEnabled = dom.optSfx.checked; saveSettings(); });
@@ -2958,7 +3086,6 @@
           speakText("Con la A. Bienvenidos a PasaFridama, edición especial Navidad.");
         });
 
-        // Ranking clear
         $("btn-clear-ranking").addEventListener("click", () => {
           askConfirm("Reiniciar clasificación", "¿Quieres borrar todas las puntuaciones guardadas en este dispositivo?", () => {
             safeRemove(KEY_RANKING);
@@ -2968,11 +3095,10 @@
           });
         });
 
-        // Cierre de modales
         document.querySelectorAll("[data-close]").forEach((btn) => {
           btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
         });
-        [dom.modalSettings, dom.modalSolutions, dom.modalRanking, dom.modalConfirm].forEach((backdrop) => {
+        [dom.modalSettings, dom.modalRanking, dom.modalConfirm].forEach((backdrop) => {
           backdrop.addEventListener("click", (e) => {
             if (e.target === backdrop) backdrop.classList.remove("open");
           });
